@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.0 — 2026-12-18
+
 ### Added
 
 - Persistent appearance and language settings with system defaults, light and dark modes, and Estonian and English options.

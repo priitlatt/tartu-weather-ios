@@ -18,12 +18,20 @@ The weather station webcam loads independently of the readings. The app caches t
 
 1. On macOS, open `TartuWeather.xcodeproj` in a version of Xcode that supports the project format and the iOS 27.3 SDK.
 2. Select the `TartuWeather` scheme and an iPhone or iPad simulator running version 27.3 or later.
-3. Press **⌘R** to run the app. For a physical device, check the development team and signing settings under *Signing & Capabilities* in the app target.
+3. Press **⌘R** to run the app. For a physical device, sign in to Xcode with an Apple account, enable automatic signing, and select a development team that can provision the app and test targets under *Signing & Capabilities*.
 4. Press **⌘U** to run the tests. Unit tests in `TartuWeatherTests/` cover decoding, networking, and caching. UI tests in `TartuWeatherUITests/` use a simulated weather source in Debug builds to check both languages, stale readings, and recovery from network errors.
+
+## 0.2.0 verification and limitations
+
+All 57 tests passed on the iPhone 17e simulator (iOS 27.3, 390 × 844 points). It displayed live weather and webcam data in Estonian with light appearance and in English with dark appearance and Accessibility XL text. The accessibility hierarchy exposed the settings button, chart summaries, and capture time.
+
+At large text sizes, chart time labels can crowd together. A dew point just below zero can round to −0.0 °C.
+
+**Pending checks.** Test airplane mode after loading a valid observation and image. With VoiceOver enabled, check spoken chart summaries and adjust the selected time. Physical iPhone and iPad testing remains outstanding. This version has no app extensions or scheduled background tasks.
 
 ## Roadmap
 
-| Planned release | Features |
+| Version | Features |
 |---|---|
 | 0.1 | Current conditions, manual refresh, and offline access to the last reading |
 | 0.2 | 24-hour charts, detailed views, webcam image, and language and appearance settings |
