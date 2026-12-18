@@ -1,6 +1,76 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Couldn’t load the weather." : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ilmaandmeid ei õnnestunud laadida."
+          }
+        }
+      }
+    },
+    "Humidity" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Õhuniiskus"
+          }
+        }
+      }
+    },
+    "Loading weather…" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ilmaandmete laadimine…"
+          }
+        }
+      }
+    },
+    "Observed" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mõõtmisaeg"
+          }
+        }
+      }
+    },
+    "Pressure" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Õhurõhk"
+          }
+        }
+      }
+    },
+    "Refresh failed. Showing the last available readings." : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Värskendamine ebaõnnestus. Kuvatakse viimased saadaolevad näidud."
+          }
+        }
+      }
+    },
+    "Solar irradiance" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Päikesekiirgus"
+          }
+        }
+      }
+    },
     "Tartu Weather" : {
       "localizations" : {
         "et" : {
@@ -11,12 +81,52 @@
         }
       }
     },
+    "These readings are out of date." : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Näidud on aegunud."
+          }
+        }
+      }
+    },
+    "Try again" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Proovi uuesti"
+          }
+        }
+      }
+    },
     "University of Tartu Weather Station" : {
       "localizations" : {
         "et" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tartu Ülikooli ilmajaam"
+          }
+        }
+      }
+    },
+    "Wind direction" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tuule suund"
+          }
+        }
+      }
+    },
+    "Wind speed" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tuule kiirus"
           }
         }
       }

@@ -1,29 +1,169 @@
 import SwiftUI
 
 struct ContentView: View {
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var weather: WeatherData?
+    @State private var isLoading = false
+    @State private var refreshFailed = false
+    private let source: any WeatherSource
+
+    init(source: any WeatherSource = WeatherStore()) {
+        #if DEBUG
+        if let scenario = ProcessInfo.processInfo.environment["WEATHER_UI_SCENARIO"] {
+            self.source = PreviewWeatherSource(scenario)
+            return
+        }
+        #endif
+        self.source = source
+    }
+
     var body: some View {
-        VStack(spacing: 20) {
-            Image(systemName: "cloud.sun.fill")
-                .symbolRenderingMode(.multicolor)
-                .font(.largeTitle)
-                .accessibilityHidden(true)
+        ScrollView {
+            VStack(spacing: 20) {
+                Text("Tartu Weather")
+                    .font(.largeTitle.bold())
+                    .accessibilityAddTraits(.isHeader)
 
-            Text("Tartu Weather")
-                .font(.largeTitle.bold())
-                .accessibilityAddTraits(.isHeader)
-
-            if let stationURL = URL(string: "https://meteo.physic.ut.ee/") {
-                Link(destination: stationURL) {
-                    Label("University of Tartu Weather Station", systemImage: "arrow.up.right.square")
+                if let weather {
+                    WeatherReadings(weather: weather)
+                } else if !refreshFailed {
+                    ProgressView("Loading weather…")
                 }
-                .accessibilityIdentifier("weatherStationLink")
+
+                if refreshFailed {
+                    VStack(spacing: 12) {
+                        if weather == nil {
+                            Text("Couldn’t load the weather.")
+                        } else {
+                            Text("Refresh failed. Showing the last available readings.")
+                        }
+                        Button("Try again") {
+                            Task { await refresh() }
+                        }
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("retry")
+                    }
+                    .multilineTextAlignment(.center)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("refreshError")
+                }
+
+                if let stationURL = URL(string: "https://meteo.physic.ut.ee/") {
+                    Link(destination: stationURL) {
+                        Label("University of Tartu Weather Station", systemImage: "arrow.up.right.square")
+                    }
+                    .accessibilityIdentifier("weatherStationLink")
+                }
+            }
+            .padding()
+            .frame(maxWidth: 620)
+            .frame(maxWidth: .infinity)
+        }
+        .background(Color(.systemGroupedBackground))
+        .refreshable { await refresh() }
+        .task(id: scenePhase) {
+            if scenePhase == .active {
+                await refresh()
             }
         }
-        .multilineTextAlignment(.center)
-        .padding()
+    }
+
+    private func refresh() async {
+        guard !isLoading else { return }
+        isLoading = true
+        refreshFailed = false
+        defer { isLoading = false }
+
+        if weather == nil {
+            weather = try? await source.cachedWeather()
+        }
+        do {
+            try Task.checkCancellation()
+            weather = try await source.refresh()
+        } catch is CancellationError {
+            return
+        } catch {
+            refreshFailed = true
+        }
     }
 }
 
-#Preview {
-    ContentView()
+private struct WeatherReadings: View {
+    let weather: WeatherData
+    @Environment(\.locale) private var locale
+    @State private var now = Date.now
+
+    private var expiry: Date {
+        weather.time.addingTimeInterval(weather.maxAge)
+    }
+
+    var body: some View {
+        VStack(spacing: 10) {
+            Text(value(weather.temperature, "°C", digits: 1))
+                .font(.largeTitle.bold())
+                .foregroundStyle(.tint)
+                .accessibilityIdentifier("temperature")
+
+            LabeledContent("Observed") {
+                Text(weather.time, format: .dateTime.day().month().hour().minute())
+                    .environment(\.timeZone, TimeZone(identifier: "Europe/Tallinn") ?? .gmt)
+            }
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+
+            if weather.isStale(at: now) {
+                Label("These readings are out of date.", systemImage: "exclamationmark.triangle")
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("staleWarning")
+            }
+        }
+        .task(id: expiry) {
+            now = .now
+            while !weather.isStale(at: now) {
+                do {
+                    try await Task.sleep(for: .seconds(expiry.timeIntervalSince(now) + 0.1))
+                } catch {
+                    return
+                }
+                now = .now
+            }
+        }
+        .padding()
+        .background(.background, in: .rect(cornerRadius: 20))
+
+        VStack(spacing: 14) {
+            LabeledContent("Humidity", value: value(weather.relativeHumidity, "%"))
+            Divider()
+            LabeledContent("Pressure", value: value(weather.pressure, "hPa"))
+            Divider()
+            LabeledContent("Wind speed", value: value(weather.windSpeed, "m/s", digits: 1))
+            Divider()
+            LabeledContent("Wind direction") {
+                HStack {
+                    if let direction = weather.windDirection {
+                        Image(systemName: "arrow.up")
+                            .rotationEffect(.degrees(direction + 180))
+                            .accessibilityHidden(true)
+                    }
+                    Text(value(weather.windDirection, "°"))
+                }
+            }
+            Divider()
+            LabeledContent("Solar irradiance", value: value(weather.irradiance, "W/m²", digits: 1))
+        }
+        .padding()
+        .background(.background, in: .rect(cornerRadius: 20))
+    }
+
+    private func value(_ reading: Double?, _ unit: String, digits: Int = 0) -> String {
+        guard let reading else { return "–" }
+        let number = reading.formatted(.number.locale(locale).precision(.fractionLength(digits)))
+        return number + (unit == "°" ? "" : "\u{00a0}") + unit
+    }
 }
+
+#if DEBUG
+#Preview {
+    ContentView(source: PreviewWeatherSource("fresh"))
+}
+#endif

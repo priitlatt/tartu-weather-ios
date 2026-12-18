@@ -2,14 +2,14 @@
 
 Tartu Weather is an iPhone and iPad app in development. It aims to show the latest observations from the [University of Tartu Weather Station](https://meteo.physic.ut.ee/) and how conditions in Tartu have changed over the past 24 hours.
 
-**Current status.** The SwiftUI home screen displays a title and a link to the weather station in Estonian or English. The weather store can fetch live observations and cache the latest valid response, including its 24-hour history, for offline use. The home screen does not yet display these readings.
+**Current status.** The home screen shows temperature, humidity, pressure, wind speed and direction, solar irradiance, and the observation time in Tartu. The wind arrow points downwind. The app displays cached readings while refreshing and warns when they expire. Pull down to refresh or tap **Try again** after a failed request. The interface is available in Estonian and English.
 
 ## Build and run
 
 1. On macOS, open `TartuWeather.xcodeproj` in a version of Xcode that supports the project format and the iOS 27.3 SDK.
 2. Select the `TartuWeather` scheme and an iPhone or iPad simulator running version 27.3 or later.
 3. Press **⌘R** to run the app. For a physical device, check the development team and signing settings under *Signing & Capabilities* in the app target.
-4. Press **⌘U** to run the tests. Unit tests in `TartuWeatherTests/` check the weather decoder against a saved response and edge cases. UI tests in `TartuWeatherUITests/` verify the home screen in both languages.
+4. Press **⌘U** to run the tests. Unit tests in `TartuWeatherTests/` cover decoding, networking, and caching. UI tests in `TartuWeatherUITests/` use a simulated weather source in Debug builds to check both languages, stale readings, and recovery from network errors.
 
 ## Roadmap
 

@@ -4,21 +4,64 @@ import XCUIAutomation
 @MainActor
 @Suite(.serialized)
 struct TartuWeatherUITests {
+    private func launch(_ scenario: String, language: String = "en") -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(\(language))"]
+        app.launchEnvironment["WEATHER_UI_SCENARIO"] = scenario
+        app.launch()
+        return app
+    }
+
     @Test(arguments: [
         ("et", "Tartu Ilm", "Tartu Ülikooli ilmajaam"),
         ("en", "Tartu Weather", "University of Tartu Weather Station")
     ])
     func homeScreen(language: String, title: String, station: String) throws {
-        let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(\(language))"]
-        app.launch()
+        let app = launch("fresh", language: language)
         defer { app.terminate() }
-
         try #require(app.staticTexts[title].waitForExistence(timeout: 5))
+        let temperature = app.staticTexts["temperature"]
+        try #require(temperature.waitForExistence(timeout: 5))
+        #expect(temperature.label.contains("°C"))
+        #expect(!app.descendants(matching: .any)["staleWarning"].exists)
         let link = app.descendants(matching: .any)["weatherStationLink"]
         try #require(link.exists)
         #expect(link.label == station)
+        if !link.isHittable { app.swipeUp() }
         #expect(link.isHittable)
         #expect(!app.buttons["Add Item"].exists)
+    }
+
+    @Test(arguments: ["stale", "offline"])
+    func oldReadingsRemainVisible(scenario: String) throws {
+        let app = launch(scenario)
+        defer { app.terminate() }
+        try #require(app.descendants(matching: .any)["staleWarning"].waitForExistence(timeout: 5))
+        #expect(app.staticTexts["temperature"].exists)
+        #expect(app.buttons["retry"].exists == (scenario == "offline"))
+        if scenario == "offline" {
+            #expect(app.staticTexts["Refresh failed. Showing the last available readings."].exists)
+        }
+    }
+
+    @Test func retryAfterInitialFailure() throws {
+        let app = launch("retry")
+        defer { app.terminate() }
+        let retry = app.buttons["retry"]
+        try #require(retry.waitForExistence(timeout: 5))
+        #expect(app.staticTexts["Couldn’t load the weather."].exists)
+        #expect(!app.staticTexts["temperature"].exists)
+        retry.tap()
+        #expect(app.staticTexts["temperature"].waitForExistence(timeout: 5))
+        #expect(!retry.exists)
+    }
+
+    @Test func readingsExpireWhileOpen() throws {
+        let app = launch("expiring")
+        defer { app.terminate() }
+        try #require(app.staticTexts["temperature"].waitForExistence(timeout: 5))
+        let warning = app.descendants(matching: .any)["staleWarning"]
+        #expect(!warning.exists)
+        #expect(warning.waitForExistence(timeout: 8))
     }
 }
