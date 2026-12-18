@@ -68,4 +68,38 @@ final class WeatherStoreTests {
         #expect(result.windSpeed == 4)
         #expect(try Data(contentsOf: fileURL) == latest)
     }
+
+    @Test func migrationPreservesNewestFile() async throws {
+        let shared = directory.appending(path: "shared")
+        let data = Data(#"{"time":100,"values":{"temperature":0}}"#.utf8)
+        _ = try await store(returning: data).refresh()
+        let migrated = WeatherStore(directory: shared, legacyDirectory: directory)
+        #expect(try await migrated.cachedWeather()?.temperature == 0)
+        #expect(!FileManager.default.fileExists(atPath: fileURL.path))
+        #expect(try Data(contentsOf: shared.appending(path: "now.json")) == data)
+        try Data(#"{"time":90,"values":{}}"#.utf8).write(to: fileURL)
+        #expect(try await migrated.cachedWeather()?.temperature == 0)
+    }
+
+    @Test func widgetReadsAppRefreshAndExpiresOffline() async throws {
+        let offline = WeatherClient { _ in throw URLError(.notConnectedToInternet) }
+        let widget = WeatherStore(client: offline, directory: directory)
+        let now = Date(timeIntervalSince1970: 100)
+        let empty = await WeatherTimeline.load(store: widget, now: now)
+        #expect(empty.count == 1)
+        #expect(empty.first?.weather == nil)
+        let app = store(returning: Data(#"{"time":100,"max_age":60,"values":{"baro":1013,"wind":0}}"#.utf8))
+        _ = try await app.refresh()
+        let fresh = await WeatherTimeline.load(store: widget, now: now)
+        #expect(fresh.map(\.stale) == [false, true])
+        #expect(fresh.last?.date == now.addingTimeInterval(61))
+        #expect(fresh.first?.weather?.windSpeed == 0)
+        let old = await WeatherTimeline.load(store: widget, now: now.addingTimeInterval(80))
+        #expect(old.map(\.stale) == [true])
+        #expect(old.first?.weather?.pressure == 1013)
+        let newer = store(returning: Data(#"{"time":180,"values":{"temperature":5}}"#.utf8))
+        let updated = await WeatherTimeline.load(store: newer, now: now.addingTimeInterval(80))
+        #expect(updated.first?.weather?.temperature == 5)
+        #expect(try await widget.cachedWeather()?.temperature == 5)
+    }
 }

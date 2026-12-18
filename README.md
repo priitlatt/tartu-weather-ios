@@ -16,11 +16,17 @@ The weather station webcam loads independently of the readings. The app caches t
 
 Tap **24-hour time-lapse** to load the video metadata and start playback. WebM support depends on the system player. On the iPhone simulator, the station’s WebM file failed to play in the app but played in Safari. If playback fails, open the linked station page and select the 24-hour time-lapse in the camera section.
 
+## Home Screen widget
+
+Add **Tartu Weather** from the widget gallery. The small widget shows temperature, humidity, and wind speed. The medium widget also shows pressure and the observation time in Tartu. Tap either size to open the app. A successful app refresh requests a widget update. The widget marks expired readings and can refresh independently when data is missing or stale. iOS controls the actual update schedule.
+
+The app migrates its existing `now.json` cache to the App Group’s `Library/Caches` directory, keeping the newer observation if both files exist.
+
 ## Build and run
 
 1. On macOS, open `TartuWeather.xcodeproj` in a version of Xcode that supports the project format and the iOS 27.3 SDK.
 2. Select the `TartuWeather` scheme and an iPhone or iPad simulator running version 27.3 or later.
-3. Press **⌘R** to run the app. For a physical device, sign in to Xcode with an Apple account, enable automatic signing, and select a development team that can provision the app and test targets under *Signing & Capabilities*.
+3. Press **⌘R** to run the app. For a physical device, sign in to Xcode with an Apple account, enable automatic signing, and select a development team that can provision the app, widget extension, and test targets under *Signing & Capabilities*. Enable the same App Group (`group.ee.priitlatt.TartuWeather`) for the app and `WeatherWidgetExtension`. Both provisioning profiles must include the group.
 4. Press **⌘U** to run the tests. Unit tests in `TartuWeatherTests/` cover decoding, networking, and caching. UI tests in `TartuWeatherUITests/` use a simulated weather source in Debug builds to check both languages, stale readings, and recovery from network errors.
 
 ## 0.2.0 verification and limitations

@@ -1,3 +1,4 @@
+import WidgetKit
 import SwiftUI
 
 struct ContentView: View {
@@ -113,6 +114,7 @@ struct ContentView: View {
         do {
             try Task.checkCancellation()
             weather = try await source.refresh()
+            WidgetCenter.shared.reloadTimelines(ofKind: WeatherTimeline.kind)
         } catch is CancellationError {
             return
         } catch {
