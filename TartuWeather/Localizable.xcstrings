@@ -43,6 +43,16 @@
         }
       }
     },
+    "Captured" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Võtteaeg"
+          }
+        }
+      }
+    },
     "Close" : {
       "localizations" : {
         "et" : {
@@ -59,6 +69,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Ilmaandmeid ei õnnestunud laadida."
+          }
+        }
+      }
+    },
+    "Couldn’t refresh the webcam." : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaamerapilti ei õnnestunud värskendada."
           }
         }
       }
@@ -139,6 +159,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Ilmaandmete laadimine…"
+          }
+        }
+      }
+    },
+    "Loading webcam…" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaamerapildi laadimine…"
           }
         }
       }
@@ -293,6 +323,16 @@
         }
       }
     },
+    "This image is over 10 minutes old." : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaamerapilt on üle 10 minuti vana."
+          }
+        }
+      }
+    },
     "Time" : {
       "localizations" : {
         "et" : {
@@ -339,6 +379,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Väärtus"
+          }
+        }
+      }
+    },
+    "Weather station webcam" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ilmajaama kaamera"
           }
         }
       }

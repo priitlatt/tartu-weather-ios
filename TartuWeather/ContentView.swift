@@ -5,6 +5,7 @@ struct ContentView: View {
     @State private var weather: WeatherData?
     @State private var isLoading = false
     @State private var refreshFailed = false
+    @State private var cameraRefreshID = 0
     private let source: any WeatherSource
 
     init(source: any WeatherSource = WeatherStore()) {
@@ -53,6 +54,8 @@ struct ContentView: View {
                     .accessibilityIdentifier("refreshError")
                 }
 
+                CameraView(refreshID: cameraRefreshID)
+
                 if let stationURL = URL(string: "https://meteo.physic.ut.ee/") {
                     Link(destination: stationURL) {
                         Label("University of Tartu Weather Station", systemImage: "arrow.up.right.square")
@@ -65,7 +68,10 @@ struct ContentView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Color(.systemGroupedBackground))
-        .refreshable { await refresh() }
+        .refreshable {
+            cameraRefreshID += 1
+            await refresh()
+        }
         .task(id: scenePhase) {
             if scenePhase == .active {
                 await refresh()

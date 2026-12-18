@@ -27,6 +27,8 @@ struct TartuWeatherUITests {
         let temperature = app.staticTexts["temperature"]
         try #require(temperature.waitForExistence(timeout: 5))
         #expect(temperature.label.contains("°C"))
+        #expect(app.staticTexts["cameraError"].waitForExistence(timeout: 5))
+        #expect(!app.descendants(matching: .any)["refreshError"].exists)
         #expect(!app.descendants(matching: .any)["historyChart"].exists)
         #expect(!app.descendants(matching: .any)["staleWarning"].exists)
         let link = app.descendants(matching: .any)["weatherStationLink"]
