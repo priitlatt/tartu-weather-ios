@@ -24,6 +24,13 @@ These instructions apply throughout the iOS repository. Communicate with the use
 - Show a dash for missing readings and preserve actual zero values. Check the age of individual sensor readings separately from the age of the overall observation. Wind arrows point in the direction the wind blows toward.
 - Keep the last valid observation if a refresh fails. A webcam failure must never prevent weather readings from appearing.
 
+## Versioning and releases
+
+- Use `MAJOR.MINOR.PATCH` for `MARKETING_VERSION`. Use a patch release for fixes, a minor release for new features, and a major release for breaking changes after 1.0. Reserve 1.0.0 for the first stable release. Roadmap milestone 0.1 corresponds to 0.1.0.
+- Keep the app and test targets in sync. Start `CURRENT_PROJECT_VERSION` at 1 and increment it for each new build distributed to testers or submitted for review. Local builds and ordinary commits do not require a version bump.
+- Record user-visible changes in English under `Unreleased` in `CHANGELOG.md`. At release time, move them to a dated section matching the marketing version. Update the README if behavior or setup changed.
+- Run the release checks in step 18 when the local plan is available. Record outstanding checks explicitly. Commit the version and release notes together, then create an annotated `vMAJOR.MINOR.PATCH` tag on that commit. Verify the tag resolves to the intended commit. Never move an existing release tag or push changes without explicit authorization.
+
 ## Verification and completion
 
 1. Use Xcode project tools and check Apple APIs with `DocumentationSearch`. Write unit tests with Swift Testing in `TartuWeatherTests/` and UI tests with XCUIAutomation in `TartuWeatherUITests/`.

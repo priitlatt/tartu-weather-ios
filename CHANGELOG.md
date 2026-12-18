@@ -1,0 +1,13 @@
+# Changelog
+
+## Unreleased
+
+## 0.1.0 — 2026-12-18
+
+### Added
+
+- Current temperature, humidity, pressure, wind speed and direction, and solar irradiance from the University of Tartu Weather Station.
+- Observation time in Tartu local time, a downwind arrow, and a warning when readings expire.
+- Automatic refresh on opening the app, pull-to-refresh, and a retry button when a request fails.
+- Offline access to the last successful observation. Failed requests and older responses leave the latest valid data intact.
+- Estonian and English interfaces and a link to the weather station.
