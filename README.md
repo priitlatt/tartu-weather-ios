@@ -6,7 +6,7 @@ Tartu Weather is an iPhone and iPad app in development. It aims to show the late
 
 The home screen also shows feels-like temperature, dew point, and estimated sunrise and sunset for the observation date in Tartu local time.
 
-The app decodes 24 hours of station history and calculates daily summaries. These summaries are not yet shown on the home screen. Missing or malformed history does not prevent current readings from loading.
+When station history is available, the home screen shows 24-hour charts for temperature, hourly precipitation, wind speed, humidity, pressure, and solar irradiance. Lines show averages, shaded bands show the minimum and maximum, and arrows point downwind. Each chart has a text summary for VoiceOver. Missing or malformed history does not prevent current readings from loading.
 
 ## Build and run
 

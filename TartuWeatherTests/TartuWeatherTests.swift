@@ -20,6 +20,18 @@ struct WeatherDataTests {
         #expect(weather.irradiance == 1.5)
         let series = try #require(weather.series)
         #expect(series.step == 300)
+        let axis = try #require(WeatherChartAxis(series))
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = SunTimes.stationZone
+        #expect(axis.hours.map { calendar.component(.hour, from: $0) } == [18, 0, 6, 12])
+        #expect(!axis.nights.isEmpty)
+        let arrows = series.windArrows
+        #expect(arrows.count == 9)
+        let first = try #require(arrows.first)
+        #expect(first.time.timeIntervalSince1970 == 1_797_352_200)
+        #expect(abs(first.value - 20.63) < 0.01)
+        let chart = WeatherChartData(band: series.temperature, step: series.step)
+        #expect(chart.ticks == [-4, -2, 0, 2])
         #expect(series.time.count == 289)
         #expect(series.time.first == Date(timeIntervalSince1970: 1_797_347_400))
         #expect(series.temperature.mean.last == 0.9)
@@ -182,6 +194,25 @@ struct WeatherDataTests {
 
     private func readings(_ values: String) throws -> WeatherData {
         try decode(#"{"time":600,"values":{\#(values)}}"#)
+    }
+
+    @Test func chartScalesAndGaps() throws {
+        let weather = try decode("""
+        {"time":1800,"values":{},"step":300,"series":{
+          "time":[0,300,600,900,1500],"temperature.mean":[-3,-3,null,-3,-3],
+          "precip.sum":[0,0,null,0,0],"wind.x":[1,-1],"wind.y":[0,0]}}
+        """)
+        let series = try #require(weather.series)
+        let chart = WeatherChartData(band: series.temperature, step: series.step)
+        #expect(chart.ticks == [-3, -2.5, -2])
+        #expect(chart.samples.map(\.segment) == [1, 1, 2, 3])
+        #expect(chart.samples.map(\.isolated) == [false, false, true, true])
+        #expect(series.windArrows.isEmpty)
+        let rain = WeatherChartData(precipitation: series.hourlyPrecipitation(in: .gmt))
+        #expect(rain.bars.map(\.value) == [0])
+        #expect(rain.ticks == [0, 0.5, 1])
+        #expect(WeatherChartData.scale([0.2, 1.24], includeZero: true) == [0, 0.5, 1, 1.5])
+        #expect(WeatherChartData(band: series.pressure, step: series.step).ticks.isEmpty)
     }
 
     private func decode(_ json: String) throws -> WeatherData {

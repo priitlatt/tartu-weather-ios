@@ -4,6 +4,7 @@
 
 ### Added
 
+- Home screen charts with 24-hour summaries, hourly precipitation, downwind arrows, and VoiceOver descriptions.
 - Feels-like temperature, dew point, and Tartu sunrise and sunset times for the observation date.
 
 ## 0.1.0 — 2026-12-18

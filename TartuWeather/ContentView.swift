@@ -27,6 +27,10 @@ struct ContentView: View {
                 if let weather {
                     WeatherReadings(weather: weather)
                         .environment(\.timeZone, SunTimes.stationZone)
+                    if let series = weather.series {
+                        WeatherCharts(series: series)
+                            .environment(\.timeZone, SunTimes.stationZone)
+                    }
                 } else if !refreshFailed {
                     ProgressView("Loading weather…")
                 }

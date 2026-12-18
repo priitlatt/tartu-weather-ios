@@ -8,6 +8,9 @@ struct TartuWeatherUITests {
     private func launch(_ scenario: String, language: String = "en") -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language))"]
+        if scenario == "charts", language == "et" {
+            app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+        }
         app.launchEnvironment["WEATHER_UI_SCENARIO"] = scenario
         app.launch()
         return app
@@ -24,6 +27,7 @@ struct TartuWeatherUITests {
         let temperature = app.staticTexts["temperature"]
         try #require(temperature.waitForExistence(timeout: 5))
         #expect(temperature.label.contains("°C"))
+        #expect(!app.descendants(matching: .any)["historyChart"].exists)
         #expect(!app.descendants(matching: .any)["staleWarning"].exists)
         let link = app.descendants(matching: .any)["weatherStationLink"]
         try #require(link.exists)
@@ -48,6 +52,24 @@ struct TartuWeatherUITests {
             let element = app.descendants(matching: .any).matching(match).firstMatch
             #expect(element.exists, "Missing \(text)")
         }
+    }
+
+    @Test(arguments: ["en", "et"])
+    func accessibleCharts(language: String) throws {
+        let app = launch("charts", language: language)
+        defer { app.terminate() }
+        let charts = app.descendants(matching: .any).matching(identifier: "historyChart")
+        try #require(charts.firstMatch.waitForExistence(timeout: 10))
+        #expect(charts.count == 6)
+        let temperature = charts.element(boundBy: 0)
+        for _ in 0..<6 where !temperature.isHittable { app.swipeUp() }
+        #expect(temperature.isHittable)
+        #expect(temperature.frame.width <= app.frame.width)
+        #expect(temperature.label == (language == "et" ? "Temperatuur" : "Temperature"))
+        #expect((temperature.value as? String)?.contains("3") == true)
+        let rain = charts.element(boundBy: 1)
+        #expect(rain.label == (language == "et" ? "Tunnisademed" : "Hourly precipitation"))
+        #expect((rain.value as? String)?.contains("0") == true)
     }
 
     @Test(arguments: ["stale", "offline"])

@@ -1,6 +1,38 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "24 h minimum %@, average %@, maximum %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 h minimum %1$@, average %2$@, maximum %3$@"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 h miinimum %1$@, keskmine %2$@, maksimum %3$@"
+          }
+        }
+      }
+    },
+    "24 h total %@, hourly maximum %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 h total %1$@, hourly maximum %2$@"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 h kokku %1$@, enim tunnis %2$@"
+          }
+        }
+      }
+    },
     "Couldn’t load the weather." : {
       "localizations" : {
         "et" : {
@@ -27,6 +59,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tajutav temperatuur"
+          }
+        }
+      }
+    },
+    "Hourly precipitation" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnisademed"
           }
         }
       }
@@ -81,6 +123,16 @@
         }
       }
     },
+    "Segment" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lõik"
+          }
+        }
+      }
+    },
     "Solar irradiance" : {
       "localizations" : {
         "et" : {
@@ -121,12 +173,32 @@
         }
       }
     },
+    "Temperature" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperatuur"
+          }
+        }
+      }
+    },
     "These readings are out of date." : {
       "localizations" : {
         "et" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Näidud on aegunud."
+          }
+        }
+      }
+    },
+    "Time" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aeg"
           }
         }
       }
@@ -147,6 +219,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tartu Ülikooli ilmajaam"
+          }
+        }
+      }
+    },
+    "Value" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Väärtus"
           }
         }
       }
