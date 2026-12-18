@@ -9,13 +9,14 @@ nonisolated struct WeatherData: Decodable, Sendable {
     let windSpeed: Double?
     let windDirection: Double?
     let irradiance: Double?
+    let series: WeatherSeries?
 
     func isStale(at date: Date) -> Bool {
         date.timeIntervalSince(time) > maxAge
     }
 
     private enum CodingKeys: String, CodingKey {
-        case time, values, times
+        case time, values, times, step, series
         case maxAge = "max_age"
         case valueAge = "value_age"
     }
@@ -50,5 +51,12 @@ nonisolated struct WeatherData: Decodable, Sendable {
         windSpeed = try reading(.windSpeed)
         windDirection = try reading(.windDirection)
         irradiance = try reading(.irradiance)
+
+        // History is optional and must never invalidate current readings.
+        if let step = try? root.decode(Int.self, forKey: .step), step > 0 {
+            series = try? WeatherSeries(step: step, decoder: root.superDecoder(forKey: .series))
+        } else {
+            series = nil
+        }
     }
 }

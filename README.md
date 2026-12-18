@@ -4,6 +4,8 @@ Tartu Weather is an iPhone and iPad app in development. It aims to show the late
 
 **Current status.** The home screen shows temperature, humidity, pressure, wind speed and direction, solar irradiance, and the observation time in Tartu. The wind arrow points downwind. The app displays cached readings while refreshing and warns when they expire. Pull down to refresh or tap **Try again** after a failed request. The interface is available in Estonian and English.
 
+The app also decodes 24 hours of station history and calculates daily summaries. These summaries are not yet shown on the home screen. Missing or malformed history does not prevent current readings from loading.
+
 ## Build and run
 
 1. On macOS, open `TartuWeather.xcodeproj` in a version of Xcode that supports the project format and the iOS 27.3 SDK.
