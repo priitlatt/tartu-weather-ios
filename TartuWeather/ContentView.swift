@@ -86,6 +86,7 @@ struct ContentView: View {
         .background(Color(.systemGroupedBackground))
         .sheet(isPresented: $showingSettings) {
             SettingsView(appearance: $appearance, language: $language)
+                .environment(\.locale, language.locale(system: systemLocale))
         }
         .environment(\.locale, language.locale(system: systemLocale))
         .preferredColorScheme(appearance.colorScheme)

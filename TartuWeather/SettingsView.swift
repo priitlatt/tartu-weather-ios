@@ -74,6 +74,7 @@ struct SettingsView: View {
                 }
             }
         }
+        .id(language)
         .preferredColorScheme(appearance.colorScheme)
     }
 

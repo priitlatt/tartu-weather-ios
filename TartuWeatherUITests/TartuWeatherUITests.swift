@@ -7,7 +7,9 @@ import XCUIAutomation
 struct TartuWeatherUITests {
     private func launch(_ scenario: String, language: String = "en") -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(\(language))"]
+        app.launchEnvironment["WEATHER_SETTINGS_SUITE"] = UUID().uuidString
+        app.launchArguments = ["-AppleLanguages", "(\(language))",
+                               "-AppleLocale", language == "et" ? "et_EE" : "en_US"]
         if scenario == "charts", language == "et" {
             app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
         }
@@ -93,6 +95,7 @@ struct TartuWeatherUITests {
         app.launchArguments = ["-AppleLanguages", "(et)", "-AppleLocale", "et_EE",
                                "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
         app.launchEnvironment["TZ"] = "America/Los_Angeles"
+        app.launchEnvironment["WEATHER_SETTINGS_SUITE"] = UUID().uuidString
         app.launchEnvironment["WEATHER_UI_SCENARIO"] = scenario
         app.launch()
         defer { app.terminate() }
