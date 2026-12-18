@@ -8,6 +8,8 @@ The home screen also shows feels-like temperature, dew point, and estimated sunr
 
 When station history is available, the home screen shows 24-hour charts for temperature, hourly precipitation, wind speed, humidity, pressure, and solar irradiance. Lines show averages, shaded bands show the minimum and maximum, and arrows point downwind. Each chart has a text summary for VoiceOver. Missing or malformed history does not prevent current readings from loading.
 
+Tap a chart to see its 24-hour statistics. Tap or drag across the larger chart to inspect a time, use the previous and next buttons, or swipe up or down on the selected reading with VoiceOver. Precipitation is grouped by clock hour in Tartu. A dash indicates missing data. Close the detail view to return to the same scroll position.
+
 ## Build and run
 
 1. On macOS, open `TartuWeather.xcodeproj` in a version of Xcode that supports the project format and the iOS 27.3 SDK.

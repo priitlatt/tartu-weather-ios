@@ -72,6 +72,41 @@ struct TartuWeatherUITests {
         #expect((rain.value as? String)?.contains("0") == true)
     }
 
+    @Test func chartSelectionAndReturn() throws {
+        let app = launch("charts")
+        defer { app.terminate() }
+        let charts = app.buttons.matching(identifier: "historyChart")
+        let chart = charts.element(boundBy: 0)
+        try #require(chart.waitForExistence(timeout: 10))
+        if !chart.isHittable { app.swipeUp() }
+        let originalY = chart.frame.minY
+        chart.tap()
+        let previous = app.buttons["previousReading"]
+        let next = app.buttons["nextReading"]
+        try #require(previous.waitForExistence(timeout: 5))
+        #expect(!next.isEnabled)
+        let plot = app.descendants(matching: .any)["detailPlot"]
+        plot.coordinate(withNormalizedOffset: CGVector(dx: 0.47, dy: 0.5)).tap()
+        let reading = app.descendants(matching: .any)["selectedReading"]
+        #expect(reading.label.contains("–"))
+        for _ in 0..<3 { previous.tap() }
+        #expect(!previous.isEnabled)
+        #expect(reading.label.contains("°C"))
+        next.tap()
+        #expect(previous.isEnabled)
+        app.buttons["closeChart"].tap()
+        try #require(previous.waitForNonExistence(timeout: 5))
+        #expect(abs(chart.frame.minY - originalY) < 2)
+        let rain = charts.element(boundBy: 1)
+        if !rain.isHittable { app.swipeUp() }
+        rain.tap()
+        try #require(app.buttons["closeChart"].waitForExistence(timeout: 5))
+        for label in ["Total precipitation", "Last hour", "Wettest hour"] {
+            let match = NSPredicate(format: "label CONTAINS %@", label)
+            #expect(app.descendants(matching: .any).matching(match).firstMatch.exists)
+        }
+    }
+
     @Test(arguments: ["stale", "offline"])
     func oldReadingsRemainVisible(scenario: String) throws {
         let app = launch(scenario)

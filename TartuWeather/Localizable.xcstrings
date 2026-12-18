@@ -33,6 +33,26 @@
         }
       }
     },
+    "Average" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keskmine"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sulge"
+          }
+        }
+      }
+    },
     "Couldn’t load the weather." : {
       "localizations" : {
         "et" : {
@@ -63,6 +83,16 @@
         }
       }
     },
+    "Gust (10 min)" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuulepuhang (10 min)"
+          }
+        }
+      }
+    },
     "Hourly precipitation" : {
       "localizations" : {
         "et" : {
@@ -83,12 +113,62 @@
         }
       }
     },
+    "Last 24 hours" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viimased 24 tundi"
+          }
+        }
+      }
+    },
+    "Last hour" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viimane tund"
+          }
+        }
+      }
+    },
     "Loading weather…" : {
       "localizations" : {
         "et" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Ilmaandmete laadimine…"
+          }
+        }
+      }
+    },
+    "Maximum" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maksimum"
+          }
+        }
+      }
+    },
+    "Minimum" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miinimum"
+          }
+        }
+      }
+    },
+    "Next reading" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Järgmine näit"
           }
         }
       }
@@ -113,6 +193,16 @@
         }
       }
     },
+    "Previous reading" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eelmine näit"
+          }
+        }
+      }
+    },
     "Refresh failed. Showing the last available readings." : {
       "localizations" : {
         "et" : {
@@ -129,6 +219,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lõik"
+          }
+        }
+      }
+    },
+    "Solar energy" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päikeseenergia"
           }
         }
       }
@@ -203,6 +303,16 @@
         }
       }
     },
+    "Total precipitation" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sademeid kokku"
+          }
+        }
+      }
+    },
     "Try again" : {
       "localizations" : {
         "et" : {
@@ -229,6 +339,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Väärtus"
+          }
+        }
+      }
+    },
+    "Wettest hour" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sajuseim tund"
           }
         }
       }

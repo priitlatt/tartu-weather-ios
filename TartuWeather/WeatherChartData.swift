@@ -7,6 +7,7 @@ nonisolated struct WeatherChartData {
     }
 
     let summary: Summary?
+    let band: WeatherSeries.Band?
     struct Sample {
         let time: Date
         let mean: Double
@@ -39,6 +40,7 @@ nonisolated struct WeatherChartData {
                           high: band.maximum[index] ?? mean, segment: segment,
                           isolated: starts && !connected(index + 1))
         }
+        self.band = band
         samples = points
         if let minimum = band.lowest, let average = band.average, let maximum = band.highest {
             summary = .range(minimum: minimum.value, average: average, maximum: maximum.value)
@@ -51,6 +53,7 @@ nonisolated struct WeatherChartData {
     }
 
     init(precipitation: [WeatherSeries.Point]) {
+        band = nil
         samples = []
         arrows = []
         bars = precipitation
@@ -76,6 +79,45 @@ nonisolated struct WeatherChartData {
         return (0...Int((last - first).rounded())).map {
             ((first + Double($0)) * step * 1e9).rounded() / 1e9
         }
+    }
+}
+
+// Keep missing intervals selectable, including hours without any precipitation data.
+nonisolated struct ChartTimeline {
+    let start: Date
+    let interval: TimeInterval
+    let lastIndex: Int
+
+    init(axis: WeatherChartAxis, step: Int, hourly: Bool) {
+        let lower = axis.domain.lowerBound
+        interval = hourly ? 3600 : Double(step)
+        if hourly {
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.timeZone = SunTimes.stationZone
+            start = calendar.dateInterval(of: .hour, for: lower)?.start ?? lower
+        } else {
+            start = lower
+        }
+        lastIndex = max(0, Int(ceil(axis.domain.upperBound.timeIntervalSince(start) / interval)) - 1)
+    }
+
+    func index(at date: Date) -> Int {
+        let offset = date.timeIntervalSince(start) / interval
+        return Int(min(Double(lastIndex), max(0, offset)))
+    }
+
+    func date(at index: Int) -> Date {
+        start.addingTimeInterval(Double(min(lastIndex, max(0, index))) * interval)
+    }
+}
+
+nonisolated extension WeatherChartData {
+    func value(at date: Date) -> Double? {
+        if let band {
+            guard let index = band.time.firstIndex(of: date) else { return nil }
+            return band.mean[index]
+        }
+        return bars.first { $0.time == date }?.value
     }
 }
 

@@ -4,6 +4,7 @@
 
 ### Added
 
+- Interactive chart details with time selection, accessible step controls, and 24-hour statistics.
 - Home screen charts with 24-hour summaries, hourly precipitation, downwind arrows, and VoiceOver descriptions.
 - Feels-like temperature, dew point, and Tartu sunrise and sunset times for the observation date.
 

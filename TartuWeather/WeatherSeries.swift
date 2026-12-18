@@ -90,6 +90,8 @@ nonisolated struct WeatherSeries: Sendable {
 
     var precipitationLastHour: Double { lastHour.compactMap { $0 }.reduce(0, +) }
 
+    var hasLastHourPrecipitation: Bool { lastHour.contains { $0 != nil } }
+
     var isLastHourDry: Bool {
         lastHour.count == max(1, 3600 / step) && lastHour.allSatisfy { $0 == 0 }
     }

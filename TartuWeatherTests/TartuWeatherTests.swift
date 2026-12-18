@@ -215,6 +215,47 @@ struct WeatherDataTests {
         #expect(WeatherChartData(band: series.pressure, step: series.step).ticks.isEmpty)
     }
 
+    @Test func detailSelectionPreservesGapsAndClampsEdges() throws {
+        let weather = try decode("""
+        {"time":1500,"values":{},"step":300,"series":{
+          "time":[0,300,900,1200],"temperature.mean":[-2,null,0,3]}}
+        """)
+        let series = try #require(weather.series)
+        let axis = try #require(WeatherChartAxis(series))
+        let timeline = ChartTimeline(axis: axis, step: series.step, hourly: false)
+        let data = WeatherChartData(band: series.temperature, step: series.step)
+        #expect(timeline.index(at: axis.domain.lowerBound) == 0)
+        #expect(timeline.index(at: axis.domain.upperBound) == 4)
+        #expect(data.value(at: timeline.date(at: -1)) == -2)
+        #expect(data.value(at: timeline.date(at: 1)) == nil)
+        #expect(data.value(at: timeline.date(at: 2)) == nil)
+        #expect(data.value(at: timeline.date(at: 3)) == 0)
+        #expect(data.value(at: timeline.date(at: 5)) == 3)
+    }
+
+    @Test func hourlySelectionAndTotals() throws {
+        let weather = try decode("""
+        {"time":10800,"values":{},"step":1800,"series":{
+          "time":[1800,3600,5400,7200,9000],"precip.sum":[0,null,null,1.25,0.5]}}
+        """)
+        let series = try #require(weather.series)
+        let axis = try #require(WeatherChartAxis(series))
+        let timeline = ChartTimeline(axis: axis, step: series.step, hourly: true)
+        let data = WeatherChartData(precipitation: series.hourlyPrecipitation(in: SunTimes.stationZone))
+        #expect(timeline.lastIndex == 2)
+        #expect(data.value(at: timeline.date(at: 0)) == 0)
+        #expect(data.value(at: timeline.date(at: 1)) == nil)
+        #expect(data.value(at: timeline.date(at: 2)) == 1.75)
+        #expect(series.precipitationTotal == 1.75)
+        #expect(series.precipitationLastHour == 1.75)
+        #expect(series.hasLastHourPrecipitation)
+        #expect(series.wettestHour?.time == timeline.date(at: 2))
+        let missing = try decode("""
+        {"time":7200,"values":{},"step":3600,"series":{"time":[0,3600],"precip.sum":[0,null]}}
+        """)
+        #expect(missing.series?.hasLastHourPrecipitation == false)
+    }
+
     private func decode(_ json: String) throws -> WeatherData {
         try JSONDecoder().decode(WeatherData.self, from: Data(json.utf8))
     }

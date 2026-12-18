@@ -8,18 +8,18 @@ struct WeatherCharts: View {
         if let axis = WeatherChartAxis(series) {
             let rain = series.hourlyPrecipitation(in: SunTimes.stationZone)
             VStack(spacing: 16) {
-                WeatherChart(title: "Temperature", unit: "°C", axis: axis,
+                WeatherChart(title: "Temperature", unit: "°C", axis: axis, series: series,
                              data: WeatherChartData(band: series.temperature, step: series.step))
-                WeatherChart(title: "Hourly precipitation", unit: "mm", axis: axis,
+                WeatherChart(title: "Hourly precipitation", unit: "mm", axis: axis, series: series,
                              data: WeatherChartData(precipitation: rain))
-                WeatherChart(title: "Wind speed", unit: "m/s", axis: axis,
+                WeatherChart(title: "Wind speed", unit: "m/s", axis: axis, series: series, extra: .wind,
                              data: WeatherChartData(band: series.wind, step: series.step,
                                                     includeZero: true, arrows: series.windArrows))
-                WeatherChart(title: "Humidity", unit: "%", axis: axis,
+                WeatherChart(title: "Humidity", unit: "%", axis: axis, series: series,
                              data: WeatherChartData(band: series.relativeHumidity, step: series.step))
-                WeatherChart(title: "Pressure", unit: "hPa", axis: axis,
+                WeatherChart(title: "Pressure", unit: "hPa", axis: axis, series: series,
                              data: WeatherChartData(band: series.pressure, step: series.step))
-                WeatherChart(title: "Solar irradiance", unit: "W/m²", axis: axis,
+                WeatherChart(title: "Solar irradiance", unit: "W/m²", axis: axis, series: series, extra: .solar,
                              data: WeatherChartData(band: series.irradiance, step: series.step, includeZero: true))
             }
         }
@@ -30,23 +30,41 @@ private struct WeatherChart: View {
     let title: LocalizedStringKey
     let unit: String
     let axis: WeatherChartAxis
+    let series: WeatherSeries
+    var extra: ChartExtra? = nil
     let data: WeatherChartData
+    @State private var showingDetail = false
     @Environment(\.locale) private var locale
     @ScaledMetric(relativeTo: .caption) private var height = 126.0
 
     var body: some View {
         if let low = data.ticks.first, let high = data.ticks.last, let statistics = data.summary {
             let summary = description(for: statistics)
-            VStack(alignment: .leading, spacing: 8) {
-                Text(title).font(.headline)
-                summary.font(.subheadline).foregroundStyle(.secondary)
-                plot(low: low, high: high)
-                    .frame(height: height)
-                    .accessibilityHidden(true)
+            Button {
+                showingDetail = true
+            } label: {
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Text(title).font(.headline)
+                        Spacer()
+                        Image(systemName: "chevron.forward").foregroundStyle(.secondary)
+                    }
+                    summary.font(.subheadline).foregroundStyle(.secondary)
+                    plot(low: low, high: high)
+                        .frame(height: height)
+                        .accessibilityHidden(true)
+                }
+                .padding()
+                .background(.background, in: .rect(cornerRadius: 20))
+                .contentShape(Rectangle())
             }
-            .padding()
-            .background(.background, in: .rect(cornerRadius: 20))
-            .accessibilityElement(children: .ignore)
+            .buttonStyle(.plain)
+            .sheet(isPresented: $showingDetail) {
+                WeatherChartDetail(title: title, unit: unit, series: series, data: data, extra: extra,
+                                   axis: axis) { selection in
+                    plot(low: low, high: high, selection: selection)
+                }
+            }
             .accessibilityLabel(Text(title))
             .accessibilityValue(summary)
             .accessibilityIdentifier("historyChart")
@@ -66,7 +84,7 @@ private struct WeatherChart: View {
         }
     }
 
-    private func plot(low: Double, high: Double) -> some View {
+    private func plot(low: Double, high: Double, selection: Date? = nil) -> some View {
         Chart {
             ForEach(axis.nights, id: \.start) { night in
                 RectangleMark(xStart: .value("Time", night.start), xEnd: .value("Time", night.end),
@@ -102,6 +120,11 @@ private struct WeatherChart: View {
                                 .rotationEffect(.degrees(arrow.value))
                         }
                 }
+            }
+            if let selection {
+                RuleMark(x: .value("Time", max(axis.domain.lowerBound, selection)))
+                    .foregroundStyle(.primary)
+                    .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
             }
         }
         .chartXScale(domain: axis.domain)
