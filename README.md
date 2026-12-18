@@ -1,35 +1,35 @@
-# Tartu Ilm iOS-ile
+# Tartu Weather for iOS
 
-Tartu Ilm on arendamisel olev iPhone’i ja iPadi rakendus. Selle eesmärk on näidata [Tartu Ülikooli ilmajaama](https://meteo.physic.ut.ee/) viimaseid mõõtmisi ja möödunud ööpäeva ilma Tartus.
+Tartu Weather is an iPhone and iPad app in development. It aims to show the latest observations from the [University of Tartu Weather Station](https://meteo.physic.ut.ee/) and how conditions in Tartu have changed over the past 24 hours.
 
-**Praegune seis.** SwiftUI põhivaade kuvab eesti või inglise keeles pealkirja ja lingi Tartu Ülikooli ilmajaamale. Ilmaandmete laadimine ja kuvamine on veel teostamata.
+**Current status.** The SwiftUI home screen displays a title and a link to the weather station in Estonian or English. The app can decode current observations from a saved API response. Fetching and displaying live readings are still on the roadmap.
 
-## Käivitamine
+## Build and run
 
-1. Ava macOS-is `TartuWeather.xcodeproj` Xcode’i versiooniga, mis toetab projekti vormingut ja iOS 27.3 SDK-d.
-2. Vali skeem `TartuWeather` ning iPhone’i või iPadi simulaator, mille süsteemiversioon on vähemalt 27.3.
-3. Käivita rakendus klahvidega **⌘R**. Füüsilisel seadmel käivitamiseks kontrolli rakenduse sihtmärgi jaotises *Signing & Capabilities* arendustiimi ja allkirjastust.
-4. Käivita testid klahvidega **⌘U**. Üksustestid asuvad kaustas `TartuWeatherTests/` ja kasutajaliidese testid kaustas `TartuWeatherUITests/`. Käivitustest kontrollib põhivaadet mõlemas keeles.
+1. On macOS, open `TartuWeather.xcodeproj` in a version of Xcode that supports the project format and the iOS 27.3 SDK.
+2. Select the `TartuWeather` scheme and an iPhone or iPad simulator running version 27.3 or later.
+3. Press **⌘R** to run the app. For a physical device, check the development team and signing settings under *Signing & Capabilities* in the app target.
+4. Press **⌘U** to run the tests. Unit tests in `TartuWeatherTests/` check the weather decoder against a saved response and edge cases. UI tests in `TartuWeatherUITests/` verify the home screen in both languages.
 
-## Arendusplaan
+## Roadmap
 
-| Kavandatud versioon | Võimalused |
+| Planned release | Features |
 |---|---|
-| 0.1 | Hetkeilm, käsitsi värskendamine ja viimase mõõtmise vaatamine võrguühenduseta |
-| 0.2 | Ööpäeva graafikud, detailvaated, kaamerapilt ning keele ja välimuse seaded |
-| 0.3 | Kaamerapildi suurendamine ja jagamine, kiirvideo ning avakuva vidinad |
-| 1.0 | Külma-, tuule- ja vihmahoiatused |
+| 0.1 | Current conditions, manual refresh, and offline access to the last reading |
+| 0.2 | 24-hour charts, detailed views, webcam image, and language and appearance settings |
+| 0.3 | Webcam zoom and sharing, time-lapse video, and Home Screen widgets |
+| 1.0 | Cold, wind, and rain alerts |
 
-## Andmeallikad
+## Data sources
 
-| Allikas | Kavandatud kasutus |
+| Source | Planned use |
 |---|---|
-| [Ilmajaama mõõtmised](https://meteo.physic.ut.ee/api/v1/now) | Viimased näidud, nende vanus ja 24 tunni mõõteread |
-| [Kaamera andmed](https://meteo.physic.ut.ee/api/v1/camera) | Viimase kaadri tunnus ja võtteaeg |
-| [Ööpäeva video andmed](https://meteo.physic.ut.ee/webcam/uus/day.json) | Kiirvideo asukoht |
+| [Weather observations](https://meteo.physic.ut.ee/api/v1/now) | Latest readings, their age, and 24 hours of historical data |
+| [Webcam metadata](https://meteo.physic.ut.ee/api/v1/camera) | Latest frame ID and capture time |
+| [24-hour video metadata](https://meteo.physic.ut.ee/webcam/uus/day.json) | Location of the time-lapse video |
 
-## Arendajale
+## Development
 
-Tööjuhised on failis [AGENTS.md](AGENTS.md). Kui töökoopias on olemas `var/PLAAN.md` ja Codexi oskus `.agents/skills/teosta-samm/`, saab ühe sammu käivitada käsuga `$teosta-samm 01`. Asenda `01` soovitud sammu numbriga.
+See [AGENTS.md](AGENTS.md) for development guidelines. If your working copy includes `var/PLAAN.md` and the Codex skill in `.agents/skills/teosta-samm/`, run `$teosta-samm 01` to implement a single step. Replace `01` with the step number you want.
 
-Plaan ja oskus on praegu kohalikud ning võivad värskest kloonist puududa. Rakenduse ehitamine ja testimine ei sõltu neist ega Androidi võrdlusprojektist.
+The plan and skill are local files and may be absent from a fresh clone. You can build and test the app without them or the Android reference project.
