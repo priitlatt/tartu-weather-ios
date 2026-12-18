@@ -5,6 +5,7 @@ struct CameraView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var store = CameraView.makeStore()
     @State private var picture: CameraPicture?
+    @State private var showingVideo = false
     @State private var opened: CameraPicture?
     @State private var failed = false
     @State private var now = Date.now
@@ -67,7 +68,12 @@ struct CameraView: View {
                     .foregroundStyle(.secondary)
                     .accessibilityIdentifier("cameraError")
             }
+            Button("24-hour time-lapse", systemImage: "play.circle") {
+                showingVideo = true
+            }
+            .accessibilityIdentifier("openVideo")
         }
+        .sheet(isPresented: $showingVideo) { DayVideoView() }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
         .background(.background, in: .rect(cornerRadius: 20))

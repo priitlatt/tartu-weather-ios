@@ -19,6 +19,23 @@ struct TartuWeatherUITests {
     }
 
     @Test(arguments: ["en", "et"])
+    func missingVideo(_ language: String) throws {
+        let app = launch("camera", language: language)
+        defer { app.terminate() }
+        let open = app.buttons["openVideo"]
+        for _ in 0..<6 where !open.isHittable { app.swipeUp() }
+        try #require(open.isHittable)
+        let error = app.descendants(matching: .any)["videoError"]
+        #expect(!error.exists)
+        open.tap()
+        try #require(error.waitForExistence(timeout: 5))
+        let fallback = app.descendants(matching: .any)["videoFallback"]
+        #expect(fallback.isHittable)
+        app.buttons["closeVideo"].tap()
+        #expect(open.waitForExistence(timeout: 5))
+    }
+
+    @Test(arguments: ["en", "et"])
     func cameraViewer(_ language: String) throws {
         let app = launch("camera", language: language)
         defer { app.terminate() }

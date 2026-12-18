@@ -4,6 +4,8 @@
 
 ### Added
 
+- On-demand 24-hour webcam time-lapse with a link to the weather station when playback is unavailable.
+
 - Full-screen webcam viewing with zoom, pan, reset, and sharing of the original opened frame.
 
 ## 0.2.0 — 2026-12-18

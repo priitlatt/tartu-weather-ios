@@ -1,6 +1,86 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Loading time-lapse…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading time-lapse…"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiirvideo laadimine…"
+          }
+        }
+      }
+    },
+    "Open weather station webcam" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open weather station webcam"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ava ilmajaama veebikaamera"
+          }
+        }
+      }
+    },
+    "The video is missing or can’t be played here. Try the webcam on the weather station website." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The video is missing or can’t be played here. Try the webcam on the weather station website."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video puudub või seda ei saa siin esitada. Proovi ilmajaama veebilehel olevat kaamerat."
+          }
+        }
+      }
+    },
+    "Time-lapse unavailable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time-lapse unavailable"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiirvideo pole saadaval"
+          }
+        }
+      }
+    },
+    "24-hour time-lapse" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24-hour time-lapse"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 tunni kiirvideo"
+          }
+        }
+      }
+    },
     "Share webcam image" : {
       "localizations" : {
         "en" : {

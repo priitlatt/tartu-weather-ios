@@ -18,6 +18,34 @@ final class CameraTests {
         return try Data(contentsOf: url)
     }
 
+    @Test func dayVideoMatchesAndroid() async throws {
+        let bundle = Bundle(for: CameraTests.self)
+        let file = try #require(bundle.url(forResource: "day", withExtension: "json"))
+        let data = try Data(contentsOf: file)
+        let video = try await DayVideo.fetch { url in
+            #expect(url.absoluteString == "https://meteo.physic.ut.ee/webcam/uus/day.json")
+            let response = try #require(HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil))
+            return (data, response)
+        }
+        #expect(video.url.absoluteString == "https://meteo.physic.ut.ee/webcam/uus/day-1797505200.webm")
+    }
+
+    @Test(arguments: ["", "../day-1.webm", "https://example.org/day-1.webm", "day-1.webm?x"])
+    func invalidDayVideo(_ name: String) throws {
+        let data = try JSONEncoder().encode(["video": name])
+        #expect(throws: URLError.self) { try JSONDecoder().decode(DayVideo.self, from: data) }
+    }
+
+    @Test func missingDayVideo() async throws {
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(DayVideo.self, from: Data("{}".utf8)) }
+        await #expect(throws: URLError.self) {
+            try await DayVideo.fetch { url in
+                let response = try #require(HTTPURLResponse(url: url, statusCode: 404, httpVersion: nil, headerFields: nil))
+                return (Data(), response)
+            }
+        }
+    }
+
     @Test func stationFrameMatchesAndroid() throws {
         let frame = try JSONDecoder().decode(CameraFrame.self, from: fixture())
         #expect(frame.id == "20261217111510-a92aa0f6c6")

@@ -14,6 +14,8 @@ Tap a chart to see its 24-hour statistics. Tap or drag across the larger chart t
 
 The weather station webcam loads independently of the readings. The app caches the last valid image with its capture time in Tartu and flags images older than ten minutes. Pull down to check for a new frame. Tap the image to open it full screen, pinch to zoom, drag to pan, or double-tap to zoom in or reset. Sharing sends the original frame you opened, even after a refresh.
 
+Tap **24-hour time-lapse** to load the video metadata and start playback. WebM support depends on the system player. On the iPhone simulator, the station’s WebM file failed to play in the app but played in Safari. If playback fails, open the linked station page and select the 24-hour time-lapse in the camera section.
+
 ## Build and run
 
 1. On macOS, open `TartuWeather.xcodeproj` in a version of Xcode that supports the project format and the iOS 27.3 SDK.
