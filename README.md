@@ -2,7 +2,7 @@
 
 Tartu Weather is an iPhone and iPad app in development. It aims to show the latest observations from the [University of Tartu Weather Station](https://meteo.physic.ut.ee/) and how conditions in Tartu have changed over the past 24 hours.
 
-**Current status.** The SwiftUI home screen displays a title and a link to the weather station in Estonian or English. The weather client can fetch and decode live observations. The home screen does not yet display them.
+**Current status.** The SwiftUI home screen displays a title and a link to the weather station in Estonian or English. The weather store can fetch live observations and cache the latest valid response, including its 24-hour history, for offline use. The home screen does not yet display these readings.
 
 ## Build and run
 
