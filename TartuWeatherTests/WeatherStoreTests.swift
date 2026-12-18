@@ -81,6 +81,33 @@ final class WeatherStoreTests {
         #expect(try await migrated.cachedWeather()?.temperature == 0)
     }
 
+    @Test func widgetTimelineReadsAppGroupFile() async throws {
+        let group = try #require(FileManager.default.containerURL(
+            forSecurityApplicationGroupIdentifier: "group.ee.priitlatt.TartuWeather"
+        ))
+        let folder = group.appending(path: "Library/Caches/Tests-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let bundle = Bundle(for: WeatherStoreTests.self)
+        let fixture = try #require(bundle.url(forResource: "now", withExtension: "json"))
+        let data = try Data(contentsOf: fixture)
+        let client = WeatherClient { url in
+            let response = try #require(HTTPURLResponse(
+                url: url, statusCode: 200, httpVersion: nil, headerFields: nil
+            ))
+            return (data, response)
+        }
+        let app = WeatherStore(client: client, directory: folder)
+        let saved = try await app.refresh()
+        #expect(try Data(contentsOf: folder.appending(path: "now.json")) == data)
+
+        let offline = WeatherClient { _ in throw URLError(.notConnectedToInternet) }
+        let widget = WeatherStore(client: offline, directory: folder)
+        let entries = await WeatherTimeline.load(store: widget, now: saved.time)
+        #expect(entries.first?.weather?.time == saved.time)
+        #expect(entries.first?.weather?.temperature == 0.91)
+        #expect(entries.map(\.stale) == [false, true])
+    }
+
     @Test func widgetReadsAppRefreshAndExpiresOffline() async throws {
         let offline = WeatherClient { _ in throw URLError(.notConnectedToInternet) }
         let widget = WeatherStore(client: offline, directory: directory)
