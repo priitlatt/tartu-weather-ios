@@ -132,6 +132,58 @@ struct WeatherDataTests {
         }
     }
 
+    @Test func apparentTemperatureMatchesAndroid() throws {
+        let cold = try readings(#""temperature":-10,"wind":5"#)
+        let hot = try readings(#""temperature":30,"wind":2,"relhum":56"#)
+        let calm = try readings(#""temperature":10,"wind":1.3"#)
+        let chill = try #require(cold.feelsLike)
+        let heat = try #require(hot.feelsLike)
+        #expect(abs(chill + 17.4) < 0.1)
+        #expect(abs(heat - 32.4) < 0.2)
+        #expect(calm.feelsLike == 10)
+        #expect(cold.dewPoint == nil)
+    }
+
+    @Test func dewPointMatchesAndroid() throws {
+        let mild = try readings(#""temperature":20,"relhum":50"#)
+        let saturated = try readings(#""temperature":-5,"relhum":100"#)
+        let dew = try #require(mild.dewPoint)
+        let frost = try #require(saturated.dewPoint)
+        #expect(abs(dew - 9.26) < 0.02)
+        #expect(abs(frost + 5) < 0.001)
+        #expect(mild.feelsLike == nil)
+        #expect(try readings(#""temperature":10,"relhum":0"#).dewPoint == nil)
+        #expect(try readings(#""temperature":0,"wind":-1"#).feelsLike == nil)
+    }
+
+    @Test(arguments: [
+        #""temperature":20,"wind":2"#,
+        #""wind":2,"relhum":80"#,
+        #""temperature":20,"wind":2,"relhum":101"#
+    ])
+    func missingOrInvalidInputs(_ values: String) throws {
+        let weather = try readings(values)
+        #expect(weather.dewPoint == nil)
+        #expect(weather.feelsLike == nil)
+    }
+
+    @Test(arguments: [
+        (1_781_996_400.0, "2026-06-21T04:03:00+03:00", "2026-06-21T22:25:00+03:00"),
+        (1_797_807_600.0, "2026-12-21T09:00:00+02:00", "2026-12-21T15:22:00+02:00")
+    ])
+    func stationDateAfterUTCMidnightOffset(time: Double, rise: String, set: String) throws {
+        // Both observations are still on the previous day in UTC.
+        let sun = try #require(SunTimes(observation: Date(timeIntervalSince1970: time)))
+        let sunrise = try Date(rise, strategy: .iso8601)
+        let sunset = try Date(set, strategy: .iso8601)
+        #expect(abs(sun.sunrise.timeIntervalSince(sunrise)) < 600)
+        #expect(abs(sun.sunset.timeIntervalSince(sunset)) < 600)
+    }
+
+    private func readings(_ values: String) throws -> WeatherData {
+        try decode(#"{"time":600,"values":{\#(values)}}"#)
+    }
+
     private func decode(_ json: String) throws -> WeatherData {
         try JSONDecoder().decode(WeatherData.self, from: Data(json.utf8))
     }

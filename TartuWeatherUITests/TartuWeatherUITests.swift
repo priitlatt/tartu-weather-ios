@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 import XCUIAutomation
 
@@ -30,6 +31,23 @@ struct TartuWeatherUITests {
         if !link.isHittable { app.swipeUp() }
         #expect(link.isHittable)
         #expect(!app.buttons["Add Item"].exists)
+    }
+
+    @Test(arguments: [("summer", "04:05", "22:23"), ("winter", "09:00", "15:21")])
+    func tartuTimesInLosAngeles(scenario: String, rise: String, set: String) throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(et)", "-AppleLocale", "et_EE",
+                               "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+        app.launchEnvironment["TZ"] = "America/Los_Angeles"
+        app.launchEnvironment["WEATHER_UI_SCENARIO"] = scenario
+        app.launch()
+        defer { app.terminate() }
+        try #require(app.staticTexts["temperature"].waitForExistence(timeout: 5))
+        for text in ["Tajutav temperatuur", "Kastepunkt", "Päikesetõus", "Päikeseloojang", rise, set] {
+            let match = NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", text, text)
+            let element = app.descendants(matching: .any).matching(match).firstMatch
+            #expect(element.exists, "Missing \(text)")
+        }
     }
 
     @Test(arguments: ["stale", "offline"])

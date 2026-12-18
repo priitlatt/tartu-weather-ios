@@ -11,6 +11,26 @@
         }
       }
     },
+    "Dew point" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kastepunkt"
+          }
+        }
+      }
+    },
+    "Feels like" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tajutav temperatuur"
+          }
+        }
+      }
+    },
     "Humidity" : {
       "localizations" : {
         "et" : {
@@ -67,6 +87,26 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Päikesekiirgus"
+          }
+        }
+      }
+    },
+    "Sunrise" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päikesetõus"
+          }
+        }
+      }
+    },
+    "Sunset" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päikeseloojang"
           }
         }
       }

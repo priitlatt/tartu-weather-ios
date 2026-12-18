@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Feels-like temperature, dew point, and Tartu sunrise and sunset times for the observation date.
+
 ## 0.1.0 — 2026-12-18
 
 ### Added

@@ -29,7 +29,11 @@ actor PreviewWeatherSource: WeatherSource {
     }
 
     private func sample(age: TimeInterval) throws -> WeatherData {
-        let time = Date.now.timeIntervalSince1970 - age
+        let time: TimeInterval = switch scenario {
+        case "summer": 1_781_996_400
+        case "winter": 1_797_807_600
+        default: Date.now.timeIntervalSince1970 - age
+        }
         let json = """
         {"time":\(time),"max_age":\(scenario == "expiring" ? 4 : 600),
          "values":{"temperature":12.5,"wind":3,"wind_dir":221,"relhum":80,"baro":1012,"irradiance":0}}

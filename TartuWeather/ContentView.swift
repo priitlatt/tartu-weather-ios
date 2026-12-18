@@ -26,6 +26,7 @@ struct ContentView: View {
 
                 if let weather {
                     WeatherReadings(weather: weather)
+                        .environment(\.timeZone, SunTimes.stationZone)
                 } else if !refreshFailed {
                     ProgressView("Loading weather…")
                 }
@@ -104,9 +105,10 @@ private struct WeatherReadings: View {
                 .foregroundStyle(.tint)
                 .accessibilityIdentifier("temperature")
 
+            LabeledContent("Feels like", value: value(weather.feelsLike, "°C", digits: 1))
+
             LabeledContent("Observed") {
                 Text(weather.time, format: .dateTime.day().month().hour().minute())
-                    .environment(\.timeZone, TimeZone(identifier: "Europe/Tallinn") ?? .gmt)
             }
             .font(.subheadline)
             .foregroundStyle(.secondary)
@@ -134,6 +136,8 @@ private struct WeatherReadings: View {
         VStack(spacing: 14) {
             LabeledContent("Humidity", value: value(weather.relativeHumidity, "%"))
             Divider()
+            LabeledContent("Dew point", value: value(weather.dewPoint, "°C", digits: 1))
+            Divider()
             LabeledContent("Pressure", value: value(weather.pressure, "hPa"))
             Divider()
             LabeledContent("Wind speed", value: value(weather.windSpeed, "m/s", digits: 1))
@@ -150,6 +154,16 @@ private struct WeatherReadings: View {
             }
             Divider()
             LabeledContent("Solar irradiance", value: value(weather.irradiance, "W/m²", digits: 1))
+            if let sun = SunTimes(observation: weather.time) {
+                Divider()
+                LabeledContent("Sunrise") {
+                    Text(sun.sunrise, format: .dateTime.hour().minute())
+                }
+                Divider()
+                LabeledContent("Sunset") {
+                    Text(sun.sunset, format: .dateTime.hour().minute())
+                }
+            }
         }
         .padding()
         .background(.background, in: .rect(cornerRadius: 20))
