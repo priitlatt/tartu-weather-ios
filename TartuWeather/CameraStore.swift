@@ -87,6 +87,11 @@ actor CameraStore {
         return current
     }
 
+    func publishThumbnail(_ picture: CameraPicture) -> Bool {
+        guard let file = WidgetThumbnail.sharedFile else { return false }
+        return (try? WidgetThumbnail.save(jpeg: picture.jpeg, time: picture.frame.time, to: file)) == true
+    }
+
     func refresh() async throws -> CameraPicture {
         if let pending { return try await pending.value }
         let task = Task { try await update() }

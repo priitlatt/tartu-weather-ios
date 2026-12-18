@@ -18,7 +18,7 @@ Tap **24-hour time-lapse** to load the video metadata and start playback. WebM s
 
 ## Home Screen widget
 
-Add **Tartu Weather** from the widget gallery. The small widget shows temperature, humidity, and wind speed. The medium widget also shows pressure and the observation time in Tartu. Tap either size to open the app. A successful app refresh requests a widget update. The widget marks expired readings and can refresh independently when data is missing or stale. iOS controls the actual update schedule.
+Add **Tartu Weather** from the widget gallery. The small widget shows temperature, humidity, and wind speed. The medium and large widgets also show pressure, the observation time in Tartu, and a 24-hour temperature chart when history is available. The large widget includes the last webcam thumbnail saved by the app and its capture time in Tartu. Open the app to refresh the image. Missing images and history are omitted independently. Tap any size to open the app. A successful app refresh requests a widget update. The widget marks expired readings and can refresh independently when data is missing or stale. iOS controls the actual update schedule.
 
 The app migrates its existing `now.json` cache to the App Group’s `Library/Caches` directory, keeping the newer observation if both files exist.
 

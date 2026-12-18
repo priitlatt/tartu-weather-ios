@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 struct CameraView: View {
     let refreshID: Int
@@ -93,7 +94,12 @@ struct CameraView: View {
             }
         }
         .task(id: picture?.frame.id) {
-            guard let frame = picture?.frame else { return }
+            guard let picture else { return }
+            let frame = picture.frame
+            if ProcessInfo.processInfo.environment["WEATHER_UI_SCENARIO"] == nil,
+               await store.publishThumbnail(picture) {
+                WidgetCenter.shared.reloadTimelines(ofKind: WeatherTimeline.kind)
+            }
             now = .now
             if !frame.isStale(at: now) {
                 try? await Task.sleep(for: .seconds(frame.expiry.timeIntervalSince(now) + 0.1))

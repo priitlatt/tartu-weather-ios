@@ -22,6 +22,9 @@
         {
           "target": "WeatherWidgetExtension",
           "inclusions": [
+            "WidgetThumbnail.swift",
+            "WeatherCalculations.swift",
+            "WeatherChartData.swift",
             "WeatherClient.swift",
             "WeatherData.swift",
             "WeatherSeries.swift",

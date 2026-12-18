@@ -5,6 +5,14 @@ nonisolated struct WeatherTimeline: Sendable {
     let date: Date
     let weather: WeatherData?
 
+    var thumbnail: WidgetThumbnail?
+
+    var temperatureChart: WeatherChartData? {
+        guard let series = weather?.series else { return nil }
+        let chart = WeatherChartData(band: series.temperature, step: series.step)
+        return chart.samples.isEmpty ? nil : chart
+    }
+
     var stale: Bool { weather?.isStale(at: date) == true }
 
     static func load(store: WeatherStore, now: Date) async -> [Self] {

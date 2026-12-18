@@ -4,7 +4,7 @@
 
 ### Added
 
-- Small and medium Home Screen widgets with shared weather readings and a stale data indicator.
+- Small, medium, and large Home Screen widgets with shared weather readings and a stale data indicator. Medium and large widgets include a 24-hour temperature chart, and the large widget also shows a timestamped webcam image.
 
 - On-demand 24-hour webcam time-lapse with a link to the weather station when playback is unavailable.
 

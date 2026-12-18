@@ -18,6 +18,49 @@ final class CameraTests {
         return try Data(contentsOf: url)
     }
 
+    @MainActor
+    @Test func widgetThumbnailWithoutHistory() throws {
+        let file = directory.appending(path: "thumbnail.plist")
+        let time = Date(timeIntervalSince1970: 100)
+        let bounds = CGRect(x: 0, y: 0, width: 800, height: 400)
+        let jpeg = UIGraphicsImageRenderer(bounds: bounds).jpegData(withCompressionQuality: 1) {
+            UIColor.blue.setFill()
+            $0.fill(bounds)
+        }
+        #expect(WidgetThumbnail.read(from: file) == nil)
+        #expect(try WidgetThumbnail.save(jpeg: jpeg, time: time, to: file))
+        #expect(try !WidgetThumbnail.save(jpeg: jpeg, time: time.addingTimeInterval(-1), to: file))
+        #expect(throws: URLError.self) {
+            try WidgetThumbnail.save(jpeg: Data(), time: time.addingTimeInterval(1), to: file)
+        }
+        let thumbnail = try #require(WidgetThumbnail.read(from: file))
+        #expect(thumbnail.time == time)
+        #expect(thumbnail.image.width == 720)
+        #expect(thumbnail.image.height == 360)
+        let data = Data(#"{"time":120,"values":{"temperature":0}}"#.utf8)
+        let weather = try JSONDecoder().decode(WeatherData.self, from: data)
+        let entry = WeatherTimeline(date: weather.time, weather: weather, thumbnail: thumbnail)
+        #expect(entry.temperatureChart == nil)
+        #expect(entry.thumbnail?.time != entry.weather?.time)
+        #expect(entry.weather?.temperature == 0)
+    }
+
+    @Test func widgetHistoryWithoutThumbnail() throws {
+        let file = directory.appending(path: "thumbnail.plist")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try Data("broken".utf8).write(to: file)
+        let data = Data("""
+        {"time":180,"values":{"temperature":-2},"step":60,
+         "series":{"time":[0,60,120,180],"temperature.mean":[0,1,null,-2]}}
+        """.utf8)
+        let weather = try JSONDecoder().decode(WeatherData.self, from: data)
+        let entry = WeatherTimeline(date: weather.time, weather: weather, thumbnail: WidgetThumbnail.read(from: file))
+        #expect(entry.thumbnail == nil)
+        #expect(entry.temperatureChart?.samples.map(\.mean) == [0, 1, -2])
+        #expect(entry.temperatureChart?.samples.map(\.segment) == [1, 1, 2])
+        #expect(entry.weather?.temperature == -2)
+    }
+
     @Test func dayVideoMatchesAndroid() async throws {
         let bundle = Bundle(for: CameraTests.self)
         let file = try #require(bundle.url(forResource: "day", withExtension: "json"))
