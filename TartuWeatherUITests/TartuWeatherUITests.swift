@@ -10,12 +10,39 @@ struct TartuWeatherUITests {
         app.launchEnvironment["WEATHER_SETTINGS_SUITE"] = UUID().uuidString
         app.launchArguments = ["-AppleLanguages", "(\(language))",
                                "-AppleLocale", language == "et" ? "et_EE" : "en_US"]
-        if scenario == "charts", language == "et" {
+        if ["charts", "camera"].contains(scenario), language == "et" {
             app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
         }
         app.launchEnvironment["WEATHER_UI_SCENARIO"] = scenario
         app.launch()
         return app
+    }
+
+    @Test(arguments: ["en", "et"])
+    func cameraViewer(_ language: String) throws {
+        let app = launch("camera", language: language)
+        defer { app.terminate() }
+        let open = app.buttons["openCamera"]
+        for _ in 0..<6 where !open.isHittable { app.swipeUp() }
+        try #require(open.isHittable)
+        open.tap()
+        let reset = app.buttons["resetCamera"]
+        try #require(reset.waitForExistence(timeout: 5))
+        #expect(!reset.isEnabled)
+        let center = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        center.doubleTap()
+        try #require(reset.isEnabled)
+        center.press(forDuration: 0.1, thenDragTo: center.withOffset(CGVector(dx: 80, dy: 0)))
+        reset.tap()
+        #expect(!reset.isEnabled)
+        #expect(app.buttons["shareCamera"].isHittable)
+        app.buttons["closeCamera"].tap()
+        try #require(open.waitForExistence(timeout: 5))
+        open.tap()
+        let share = app.buttons["shareCamera"]
+        try #require(share.waitForExistence(timeout: 5))
+        share.tap()
+        #expect(app.descendants(matching: .any)["ActivityListView"].waitForExistence(timeout: 5))
     }
 
     @Test func settingsPersistAcrossLaunches() throws {

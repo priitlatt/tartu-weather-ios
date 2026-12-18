@@ -1,4 +1,6 @@
 import Foundation
+import CoreTransferable
+import UniformTypeIdentifiers
 import Testing
 import UIKit
 @testable import TartuWeather
@@ -67,5 +69,25 @@ final class CameraTests {
         let restored = await offline.cachedPicture()
         #expect(restored?.frame.time == saved.frame.time)
         #expect(restored?.image.height == saved.image.height)
+    }
+
+    @MainActor
+    @Test func sharingKeepsOpenedFrameAfterRefresh() async throws {
+        func jpeg(_ color: UIColor) -> Data {
+            UIGraphicsImageRenderer(size: CGSize(width: 8, height: 6)).jpegData(withCompressionQuality: 1) {
+                color.setFill()
+                $0.fill(CGRect(x: 0, y: 0, width: 8, height: 6))
+            }
+        }
+        let original = jpeg(.blue)
+        let first = store(metadata: try fixture(), image: original)
+        var latest = try await first.refresh()
+        let viewer = CameraViewer(picture: latest)
+        let updated = store(metadata: Data(#"{"frame":"20261217111610-next"}"#.utf8), image: jpeg(.red))
+        latest = try await updated.refresh()
+        #expect(latest.id != viewer.picture.id)
+        #expect(latest.jpeg != original)
+        let shared = try await viewer.picture.exported(as: .jpeg)
+        #expect(shared == original)
     }
 }

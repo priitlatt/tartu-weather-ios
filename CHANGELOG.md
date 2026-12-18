@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Full-screen webcam viewing with zoom, pan, reset, and sharing of the original opened frame.
+
 ## 0.2.0 — 2026-12-18
 
 ### Added

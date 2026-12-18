@@ -12,7 +12,7 @@ When station history is available, the home screen shows 24-hour charts for temp
 
 Tap a chart to see its 24-hour statistics. Tap or drag across the larger chart to inspect a time, use the previous and next buttons, or swipe up or down on the selected reading with VoiceOver. Precipitation is grouped by clock hour in Tartu. A dash indicates missing data. Close the detail view to return to the same scroll position.
 
-The weather station webcam loads independently of the readings. The app caches the last valid image with its capture time in Tartu and flags images older than ten minutes. Pull down to check for a new frame.
+The weather station webcam loads independently of the readings. The app caches the last valid image with its capture time in Tartu and flags images older than ten minutes. Pull down to check for a new frame. Tap the image to open it full screen, pinch to zoom, drag to pan, or double-tap to zoom in or reset. Sharing sends the original frame you opened, even after a refresh.
 
 ## Build and run
 

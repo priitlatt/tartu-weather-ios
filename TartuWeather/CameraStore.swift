@@ -1,5 +1,7 @@
 import Foundation
 import ImageIO
+import CoreTransferable
+import UniformTypeIdentifiers
 
 nonisolated struct CameraFrame: Decodable, Sendable {
     let id: String
@@ -34,7 +36,14 @@ nonisolated struct CameraFrame: Decodable, Sendable {
     func isStale(at date: Date) -> Bool { date > expiry }
 }
 
-nonisolated struct CameraPicture: Sendable {
+nonisolated struct CameraPicture: Sendable, Identifiable, Transferable {
+    var id: String { frame.id }
+    let jpeg: Data
+
+    static var transferRepresentation: some TransferRepresentation {
+        DataRepresentation(exportedContentType: .jpeg) { $0.jpeg }
+    }
+
     let frame: CameraFrame
     let image: CGImage
 
@@ -47,6 +56,7 @@ nonisolated struct CameraPicture: Sendable {
         }
         self.frame = frame
         self.image = image
+        jpeg = bytes
     }
 }
 
