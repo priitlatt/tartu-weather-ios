@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Xcode user settings
+xcuserdata/
+*.xcuserstate
+
+# Xcode and Swift Package Manager build products
+DerivedData/
+/build/
+.build/
+
+# Archives, exports and diagnostics
+*.xcarchive/
+*.ipa
+*.dSYM/
+*.dSYM.zip
+*.xcresult/
+*.xctestrun
+*.trace/
+
+# Signing credentials and provisioning profiles
+*.p12
+*.mobileprovision
+*.provisionprofile
