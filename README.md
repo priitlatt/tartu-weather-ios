@@ -4,6 +4,8 @@ Tartu Weather is an iPhone and iPad app in development. It aims to show the late
 
 **Current status.** The home screen shows temperature, humidity, pressure, wind speed and direction, solar irradiance, and the observation time in Tartu. The wind arrow points downwind. The app displays cached readings while refreshing and warns when they expire. Pull down to refresh or tap **Try again** after a failed request. The interface is available in Estonian and English.
 
+Open **Settings** with the gear button on the home screen. Appearance can follow the system or use light or dark mode. Language can follow the system or use Estonian or English. Explicit language choices use Estonian or British English date and number formats. Both settings take effect immediately and persist across launches.
+
 The home screen also shows feels-like temperature, dew point, and estimated sunrise and sunset for the observation date in Tartu local time.
 
 When station history is available, the home screen shows 24-hour charts for temperature, hourly precipitation, wind speed, humidity, pressure, and solar irradiance. Lines show averages, shaded bands show the minimum and maximum, and arrows point downwind. Each chart has a text summary for VoiceOver. Missing or malformed history does not prevent current readings from loading.

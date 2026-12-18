@@ -33,6 +33,16 @@
         }
       }
     },
+    "Appearance" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välimus"
+          }
+        }
+      }
+    },
     "Average" : {
       "localizations" : {
         "et" : {
@@ -83,12 +93,42 @@
         }
       }
     },
+    "Dark" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tume"
+          }
+        }
+      }
+    },
     "Dew point" : {
       "localizations" : {
         "et" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kastepunkt"
+          }
+        }
+      }
+    },
+    "English" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inglise"
+          }
+        }
+      }
+    },
+    "Estonian" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eesti"
           }
         }
       }
@@ -133,6 +173,16 @@
         }
       }
     },
+    "Language" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keel"
+          }
+        }
+      }
+    },
     "Last 24 hours" : {
       "localizations" : {
         "et" : {
@@ -149,6 +199,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Viimane tund"
+          }
+        }
+      }
+    },
+    "Light" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hele"
           }
         }
       }
@@ -253,6 +313,16 @@
         }
       }
     },
+    "Settings" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seaded"
+          }
+        }
+      }
+    },
     "Solar energy" : {
       "localizations" : {
         "et" : {
@@ -289,6 +359,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Päikeseloojang"
+          }
+        }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Süsteemi järgi"
           }
         }
       }

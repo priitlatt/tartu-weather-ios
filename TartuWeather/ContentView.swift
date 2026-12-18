@@ -2,6 +2,10 @@ import SwiftUI
 
 struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.locale) private var systemLocale
+    @AppStorage("appearance") private var appearance = AppAppearance.system
+    @AppStorage("language") private var language = AppLanguage.system
+    @State private var showingSettings = false
     @State private var weather: WeatherData?
     @State private var isLoading = false
     @State private var refreshFailed = false
@@ -21,9 +25,21 @@ struct ContentView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                Text("Tartu Weather")
-                    .font(.largeTitle.bold())
-                    .accessibilityAddTraits(.isHeader)
+                HStack {
+                    Text("Tartu Weather")
+                        .font(.largeTitle.bold())
+                        .accessibilityAddTraits(.isHeader)
+                    Spacer()
+                    Button {
+                        showingSettings = true
+                    } label: {
+                        Label("Settings", systemImage: "gearshape")
+                            .labelStyle(.iconOnly)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityIdentifier("openSettings")
+                }
 
                 if let weather {
                     WeatherReadings(weather: weather)
@@ -68,6 +84,11 @@ struct ContentView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Color(.systemGroupedBackground))
+        .sheet(isPresented: $showingSettings) {
+            SettingsView(appearance: $appearance, language: $language)
+        }
+        .environment(\.locale, language.locale(system: systemLocale))
+        .preferredColorScheme(appearance.colorScheme)
         .refreshable {
             cameraRefreshID += 1
             await refresh()

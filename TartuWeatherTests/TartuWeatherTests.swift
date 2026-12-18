@@ -1,9 +1,20 @@
 import Foundation
+import SwiftUI
 import Testing
 @testable import TartuWeather
 
 struct WeatherDataTests {
     private final class BundleToken {}
+
+    @Test func appearanceAndLanguageDefaults() {
+        #expect(AppAppearance.system.colorScheme == nil)
+        #expect(AppAppearance.light.colorScheme == .light)
+        #expect(AppAppearance.dark.colorScheme == .dark)
+        let system = Locale(identifier: "fi_FI")
+        #expect(AppLanguage.system.locale(system: system) == system)
+        #expect(12.5.formatted(.number.locale(AppLanguage.et.locale(system: system))) == "12,5")
+        #expect(12.5.formatted(.number.locale(AppLanguage.en.locale(system: system))) == "12.5")
+    }
 
     @Test func stationResponseMatchesAndroidFixture() throws {
         let bundle = Bundle(for: BundleToken.self)

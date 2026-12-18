@@ -16,6 +16,54 @@ struct TartuWeatherUITests {
         return app
     }
 
+    @Test func settingsPersistAcrossLaunches() throws {
+        let app = XCUIApplication()
+        app.launchEnvironment["WEATHER_UI_SCENARIO"] = "summer"
+        app.launchEnvironment["WEATHER_SETTINGS_SUITE"] = UUID().uuidString
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        defer { app.terminate() }
+        let settings = app.buttons["openSettings"]
+        let close = app.buttons["closeSettings"]
+        let temperature = app.staticTexts["temperature"]
+        try #require(settings.waitForExistence(timeout: 5))
+        settings.tap()
+        try #require(close.waitForExistence(timeout: 5))
+        #expect(app.buttons["appearance.system"].isSelected)
+        #expect(app.buttons["language.system"].isSelected)
+        app.buttons["appearance.dark"].tap()
+        app.buttons["language.et"].tap()
+        #expect(app.navigationBars["Seaded"].waitForExistence(timeout: 5))
+        close.tap()
+        try #require(app.staticTexts["Tartu Ilm"].waitForExistence(timeout: 5))
+        #expect(temperature.label.contains("12,5"))
+        app.terminate()
+        app.launch()
+        try #require(app.staticTexts["Tartu Ilm"].waitForExistence(timeout: 5))
+        try #require(temperature.waitForExistence(timeout: 5))
+        #expect(temperature.label.contains("12,5"))
+        let june = NSPredicate(format: "label CONTAINS[c] 'juun' OR value CONTAINS[c] 'juun'")
+        #expect(app.descendants(matching: .any).matching(june).firstMatch.exists)
+        settings.tap()
+        try #require(close.waitForExistence(timeout: 5))
+        #expect(app.buttons["appearance.dark"].isSelected)
+        #expect(app.buttons["language.et"].isSelected)
+        app.buttons["appearance.light"].tap()
+        app.buttons["language.en"].tap()
+        #expect(app.buttons["appearance.light"].isSelected)
+        #expect(app.buttons["language.en"].isSelected)
+        close.tap()
+        try #require(app.staticTexts["Tartu Weather"].waitForExistence(timeout: 5))
+        #expect(temperature.label.contains("12.5"))
+        let englishJune = NSPredicate(format: "label CONTAINS 'Jun' OR value CONTAINS 'Jun'")
+        #expect(app.descendants(matching: .any).matching(englishJune).firstMatch.exists)
+        settings.tap()
+        app.buttons["appearance.system"].tap()
+        app.buttons["language.system"].tap()
+        #expect(app.buttons["appearance.system"].isSelected)
+        #expect(app.buttons["language.system"].isSelected)
+    }
+
     @Test(arguments: [
         ("et", "Tartu Ilm", "Tartu Ülikooli ilmajaam"),
         ("en", "Tartu Weather", "University of Tartu Weather Station")
