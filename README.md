@@ -2,14 +2,14 @@
 
 Tartu Ilm on arendamisel olev iPhone’i ja iPadi rakendus. Selle eesmärk on näidata [Tartu Ülikooli ilmajaama](https://meteo.physic.ut.ee/) viimaseid mõõtmisi ja möödunud ööpäeva ilma Tartus.
 
-**Praegune seis.** Projektis on SwiftUI ja SwiftData näidisrakendus. Käivitamisel avaneb ajatemplitega kirjete loend. Ilmaandmete laadimine ja kuvamine on veel teostamata.
+**Praegune seis.** SwiftUI põhivaade kuvab eesti või inglise keeles pealkirja ja lingi Tartu Ülikooli ilmajaamale. Ilmaandmete laadimine ja kuvamine on veel teostamata.
 
 ## Käivitamine
 
 1. Ava macOS-is `TartuWeather.xcodeproj` Xcode’i versiooniga, mis toetab projekti vormingut ja iOS 27.3 SDK-d.
 2. Vali skeem `TartuWeather` ning iPhone’i või iPadi simulaator, mille süsteemiversioon on vähemalt 27.3.
 3. Käivita rakendus klahvidega **⌘R**. Füüsilisel seadmel käivitamiseks kontrolli rakenduse sihtmärgi jaotises *Signing & Capabilities* arendustiimi ja allkirjastust.
-4. Käivita testid klahvidega **⌘U**. Üksustestid asuvad kaustas `TartuWeatherTests/` ja kasutajaliidese testid kaustas `TartuWeatherUITests/`. Praegu sisaldavad need näidisteste.
+4. Käivita testid klahvidega **⌘U**. Üksustestid asuvad kaustas `TartuWeatherTests/` ja kasutajaliidese testid kaustas `TartuWeatherUITests/`. Käivitustest kontrollib põhivaadet mõlemas keeles.
 
 ## Arendusplaan
 

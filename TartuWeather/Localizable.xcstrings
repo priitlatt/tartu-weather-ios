@@ -1,0 +1,26 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Tartu Weather" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tartu Ilm"
+          }
+        }
+      }
+    },
+    "University of Tartu Weather Station" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tartu Ülikooli ilmajaam"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

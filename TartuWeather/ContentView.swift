@@ -1,61 +1,29 @@
-//
-//  ContentView.swift
-//  TartuWeather
-//
-//  Created by Priit Lätt on 18.12.2026.
-//
-
 import SwiftUI
-import SwiftData
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
-
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
-                    }
-                }
-                .onDelete(perform: deleteItems)
-            }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
-                }
-            }
-        } detail: {
-            Text("Select an item")
-        }
-    }
+        VStack(spacing: 20) {
+            Image(systemName: "cloud.sun.fill")
+                .symbolRenderingMode(.multicolor)
+                .font(.largeTitle)
+                .accessibilityHidden(true)
 
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
+            Text("Tartu Weather")
+                .font(.largeTitle.bold())
+                .accessibilityAddTraits(.isHeader)
 
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
+            if let stationURL = URL(string: "https://meteo.physic.ut.ee/") {
+                Link(destination: stationURL) {
+                    Label("University of Tartu Weather Station", systemImage: "arrow.up.right.square")
+                }
+                .accessibilityIdentifier("weatherStationLink")
             }
         }
+        .multilineTextAlignment(.center)
+        .padding()
     }
 }
 
 #Preview {
     ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
 }
