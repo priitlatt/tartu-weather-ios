@@ -15,6 +15,20 @@ nonisolated struct DayVideo: Decodable, Sendable {
         self.url = url
     }
 
+    // The decoder restricts the interpolated filename to day-<digits>.webm.
+    var playerHTML: String {
+        """
+        <!doctype html>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+        body { margin: 0; background: black }
+        video { display: block; width: 100%; height: 100dvh; object-fit: contain }
+        </style>
+        <video controls autoplay muted playsinline onerror="document.title='media-error'"
+               src="\(url.absoluteString)"></video>
+        """
+    }
+
     static func loadForPlayback() async throws -> DayVideo {
         #if DEBUG
         if ProcessInfo.processInfo.environment["WEATHER_UI_SCENARIO"] != nil {

@@ -1,10 +1,10 @@
-import AVKit
+import WebKit
 import SwiftUI
 
 struct DayVideoView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
-    @State private var player: AVPlayer?
+    @State private var page: WebPage?
     @State private var failed = false
 
     var body: some View {
@@ -17,8 +17,11 @@ struct DayVideoView: View {
                     } description: {
                         Text("The video is missing or can’t be played here. Try the webcam on the weather station website.")
                     }
-                } else if let player {
-                    VideoPlayer(player: player)
+                } else if let page {
+                    WebView(page)
+                        .onChange(of: page.title, initial: true) {
+                            if page.title == "media-error" { failed = true }
+                        }
                 } else {
                     ProgressView("Loading time-lapse…")
                         .frame(maxHeight: .infinity)
@@ -41,7 +44,7 @@ struct DayVideoView: View {
                 }
             }
             .task { await play() }
-            .onDisappear { player?.pause() }
+            .onDisappear { page = nil }
         }
     }
 
@@ -49,17 +52,13 @@ struct DayVideoView: View {
         do {
             let video = try await DayVideo.loadForPlayback()
             try Task.checkCancellation()
-            let item = AVPlayerItem(url: video.url)
-            let playback = AVPlayer(playerItem: item)
-            player = playback
-            playback.play()
-            while item.status == .unknown {
-                try await Task.sleep(for: .milliseconds(150))
-            }
-            if item.status == .failed { throw URLError(.cannotDecodeContentData) }
-            for await _ in NotificationCenter.default.notifications(named: AVPlayerItem.failedToPlayToEndTimeNotification, object: item) {
-                failed = true
-                break
+            // WebKit can decode the station’s VP9 WebM stream on iOS.
+            var configuration = WebPage.Configuration()
+            configuration.mediaPlaybackBehavior = .allowsInlinePlayback
+            let player = WebPage(configuration: configuration)
+            page = player
+            for try await _ in player.load(html: video.playerHTML, baseURL: video.url.deletingLastPathComponent()) {
+                try Task.checkCancellation()
             }
         } catch {
             if !Task.isCancelled { failed = true }

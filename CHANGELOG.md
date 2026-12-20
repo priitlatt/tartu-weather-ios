@@ -12,6 +12,10 @@
 
 - Full-screen webcam viewing with zoom, pan, reset, and sharing of the original opened frame.
 
+### Fixed
+
+- The 24-hour time-lapse now uses WebKit to play the station’s VP9 WebM video on iOS.
+
 ### Changed
 
 - The Home Screen now shows “Tartu Ilm” in Estonian and “Tartu Weather” in English.
