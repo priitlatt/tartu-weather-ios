@@ -1,66 +1,12 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Tartu" : {
+    "%@ · 24 h" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tartu"
-          }
-        },
         "et" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tartu"
-          }
-        }
-      }
-    },
-    "Outdated" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outdated"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aegunud"
-          }
-        }
-      }
-    },
-    "No readings available" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No readings available"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Näidud puuduvad"
-          }
-        }
-      }
-    },
-    "Tartu Weather" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tartu Weather"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tartu Ilm"
+            "state" : "machine_translated",
+            "value" : "%@ · 24 h"
           }
         }
       }
@@ -81,34 +27,22 @@
         }
       }
     },
-    "Webcam capture time" : {
+    "Hourly precipitation" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Webcam capture time"
-          }
-        },
         "et" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kaamerapildi võtteaeg"
+            "state" : "machine_translated",
+            "value" : "Tunnisademed"
           }
         }
       }
     },
-    "Temperature · 24 h" : {
+    "Humidity" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Temperature · 24 h"
-          }
-        },
         "et" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Temperatuur · 24 h"
+            "state" : "machine_translated",
+            "value" : "Õhuniiskus"
           }
         }
       }
@@ -129,18 +63,102 @@
         }
       }
     },
-    "Time" : {
+    "No readings available" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Time"
+            "value" : "No readings available"
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aeg"
+            "value" : "Näidud puuduvad"
+          }
+        }
+      }
+    },
+    "Outdated" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outdated"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aegunud"
+          }
+        }
+      }
+    },
+    "Pressure" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Õhurõhk"
+          }
+        }
+      }
+    },
+    "Segment" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segment"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lõik"
+          }
+        }
+      }
+    },
+    "Solar irradiance" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Päikesekiirgus"
+          }
+        }
+      }
+    },
+    "Tartu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tartu"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tartu"
+          }
+        }
+      }
+    },
+    "Tartu Weather" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tartu Weather"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tartu Ilm"
           }
         }
       }
@@ -161,22 +179,48 @@
         }
       }
     },
-    "Segment" : {
+    "Time" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Segment"
+            "value" : "Time"
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lõik"
+            "value" : "Aeg"
+          }
+        }
+      }
+    },
+    "Webcam capture time" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Webcam capture time"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaamerapildi võtteaeg"
+          }
+        }
+      }
+    },
+    "Wind speed" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tuule kiirus"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version" : "1.3"
 }

@@ -40,7 +40,7 @@ final class CameraTests {
         let data = Data(#"{"time":120,"values":{"temperature":0}}"#.utf8)
         let weather = try JSONDecoder().decode(WeatherData.self, from: data)
         let entry = WeatherTimeline(date: weather.time, weather: weather, thumbnail: thumbnail)
-        #expect(entry.temperatureChart == nil)
+        #expect(entry.chart == nil)
         #expect(entry.thumbnail?.time != entry.weather?.time)
         #expect(entry.weather?.temperature == 0)
     }
@@ -56,9 +56,33 @@ final class CameraTests {
         let weather = try JSONDecoder().decode(WeatherData.self, from: data)
         let entry = WeatherTimeline(date: weather.time, weather: weather, thumbnail: WidgetThumbnail.read(from: file))
         #expect(entry.thumbnail == nil)
-        #expect(entry.temperatureChart?.samples.map(\.mean) == [0, 1, -2])
-        #expect(entry.temperatureChart?.samples.map(\.segment) == [1, 1, 2])
+        #expect(entry.chart?.samples.map(\.mean) == [0, 1, -2])
+        #expect(entry.chart?.samples.map(\.segment) == [1, 1, 2])
         #expect(entry.weather?.temperature == -2)
+    }
+
+    @Test func widgetChartSelection() throws {
+        let suite = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        #expect(WidgetMetric.selected(in: defaults) == .temperature)
+        defaults.set("unknown", forKey: WidgetMetric.key)
+        #expect(WidgetMetric.selected(in: defaults) == .temperature)
+        let data = Data("""
+        {"time":60,"values":{},"step":60,"series":{"time":[0,60],
+         "temperature.mean":[-2,0],"baro.mean":[1000,1001],"precip.sum":[0.25,0.5],
+         "wind.mean":[2,3],"relhum.mean":[70,72],"irradiance.mean":[100,110]}}
+        """.utf8)
+        let weather = try JSONDecoder().decode(WeatherData.self, from: data)
+        var entry = WeatherTimeline(date: weather.time, weather: weather)
+        #expect(entry.chart?.samples.map(\.mean) == [-2, 0])
+        for (metric, expected) in [(WidgetMetric.pressure, 1001.0), (.humidity, 72), (.wind, 3), (.irradiance, 110)] {
+            defaults.set(metric.rawValue, forKey: WidgetMetric.key)
+            entry.metric = WidgetMetric.selected(in: UserDefaults(suiteName: suite))
+            #expect(entry.chart?.samples.last?.mean == expected)
+        }
+        entry.metric = .precipitation
+        #expect(entry.chart?.bars.map(\.value) == [0.75])
     }
 
     @Test func dayVideoMatchesAndroid() async throws {

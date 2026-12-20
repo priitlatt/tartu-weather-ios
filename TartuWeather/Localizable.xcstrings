@@ -691,6 +691,16 @@
         }
       }
     },
+    "Widget chart" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vidina graafik"
+          }
+        }
+      }
+    },
     "Wind direction" : {
       "localizations" : {
         "et" : {

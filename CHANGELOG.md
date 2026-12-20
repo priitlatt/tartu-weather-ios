@@ -4,6 +4,8 @@
 
 ### Added
 
+- Choose the 24-hour chart for medium and large widgets in Settings. Temperature is the default.
+
 - Optional local alerts for cold, wind gusts, and rain, with adjustable temperature and gust thresholds and background checks when iOS permits.
 
 ## 0.3.0 — 2026-12-20

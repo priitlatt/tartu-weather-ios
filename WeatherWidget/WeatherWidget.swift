@@ -22,7 +22,7 @@ struct WeatherProvider: TimelineProvider {
         Task {
             let weather = try? await WeatherStore().cachedWeather()
             let thumbnail = context.family == .systemLarge ? WidgetThumbnail.read(from: WidgetThumbnail.sharedFile) : nil
-            completion(WeatherTimeline(date: .now, weather: weather, thumbnail: thumbnail))
+            completion(WeatherTimeline(date: .now, weather: weather, thumbnail: thumbnail, metric: .selected()))
         }
     }
 
@@ -30,6 +30,8 @@ struct WeatherProvider: TimelineProvider {
         Task {
             let now = Date.now
             var entries = await WeatherTimeline.load(store: WeatherStore(), now: now)
+            let metric = WidgetMetric.selected()
+            for index in entries.indices { entries[index].metric = metric }
             if context.family == .systemLarge {
                 let thumbnail = WidgetThumbnail.read(from: WidgetThumbnail.sharedFile)
                 for index in entries.indices { entries[index].thumbnail = thumbnail }
@@ -51,32 +53,39 @@ struct WeatherWidgetView: View {
     }
 
     private func trend(_ chart: WeatherChartData) -> some View {
-        let low = reading(chart.band?.lowest?.value, "°C")
-        let high = reading(chart.band?.highest?.value, "°C")
+        let unit = entry.metric.unit
+        let low = reading(chart.band?.lowest?.value ?? chart.bars.map(\.value).min(), unit)
+        let high = reading(chart.band?.highest?.value ?? chart.bars.map(\.value).max(), unit)
+        let title = Text("\(Text(entry.metric.title)) · 24 h")
         return VStack(alignment: .leading, spacing: 2) {
             if family == .systemLarge {
                 HStack {
-                    Text("Temperature · 24 h")
+                    title
                     Spacer()
                     Text(verbatim: "\(low) – \(high)")
                 }
                 .font(.caption)
             }
-            Chart(chart.samples, id: \.time) { point in
-                if point.isolated {
-                    PointMark(x: .value("Time", point.time), y: .value("Temperature", point.mean))
-                } else {
-                    LineMark(x: .value("Time", point.time), y: .value("Temperature", point.mean),
-                             series: .value("Segment", point.segment))
+            Chart {
+                ForEach(chart.bars, id: \.time) { point in
+                    BarMark(x: .value("Time", point.time, unit: .hour), y: .value(unit, point.value))
+                }
+                ForEach(chart.samples, id: \.time) { point in
+                    if point.isolated {
+                        PointMark(x: .value("Time", point.time), y: .value(unit, point.mean))
+                    } else {
+                        LineMark(x: .value("Time", point.time), y: .value(unit, point.mean),
+                                 series: .value("Segment", point.segment))
+                    }
                 }
             }
             .chartXAxis(.hidden)
             .chartYAxis(.hidden)
-            .chartYScale(domain: .automatic(includesZero: false))
+            .chartYScale(domain: .automatic(includesZero: !chart.bars.isEmpty))
             .foregroundStyle(.blue)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Temperature · 24 h")
+        .accessibilityLabel(title)
         .accessibilityValue("Minimum \(low), maximum \(high)")
     }
 
@@ -108,8 +117,14 @@ struct WeatherWidgetView: View {
                             } icon: {
                                 Image(systemName: "clock")
                             }
-                            if family == .systemMedium, let chart = entry.temperatureChart {
-                                trend(chart).frame(height: 24)
+                            if family == .systemMedium, let chart = entry.chart {
+                                HStack(spacing: 5) {
+                                    Text(verbatim: entry.metric.unit)
+                                        .font(.caption.bold())
+                                        .accessibilityHidden(true)
+                                    trend(chart)
+                                }
+                                .frame(height: 24)
                             }
                         }
                     }
@@ -119,7 +134,7 @@ struct WeatherWidgetView: View {
                 Text("No readings available").font(.subheadline).lineLimit(2)
             }
             if family == .systemLarge {
-                if let chart = entry.temperatureChart {
+                if let chart = entry.chart {
                     trend(chart).frame(height: entry.thumbnail == nil ? 90 : 42)
                 }
                 if let thumbnail = entry.thumbnail {

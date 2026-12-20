@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 enum AppAppearance: String, CaseIterable {
     case system, light, dark
@@ -41,6 +42,7 @@ enum AppLanguage: String, CaseIterable {
 }
 
 struct SettingsView: View {
+    @AppStorage(WidgetMetric.key, store: WidgetMetric.store) private var metric = WidgetMetric.temperature
     @Binding var appearance: AppAppearance
     @Binding var language: AppLanguage
     @Environment(\.dismiss) private var dismiss
@@ -62,6 +64,17 @@ struct SettingsView: View {
                             language = option
                         }
                         .accessibilityIdentifier("language.\(option.rawValue)")
+                    }
+                }
+                Section {
+                    Picker("Widget chart", selection: $metric) {
+                        ForEach(WidgetMetric.allCases, id: \.self) { option in
+                            Text(option.title).tag(option)
+                        }
+                    }
+                    .pickerStyle(.navigationLink)
+                    .onChange(of: metric) {
+                        WidgetCenter.shared.reloadTimelines(ofKind: WeatherTimeline.kind)
                     }
                 }
                 AlertSettingsSection()
