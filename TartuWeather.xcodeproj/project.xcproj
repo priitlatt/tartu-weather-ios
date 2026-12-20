@@ -22,7 +22,6 @@
         {
           "target": "WeatherWidgetExtension",
           "inclusions": [
-            "WidgetThumbnail.swift",
             "WeatherCalculations.swift",
             "WeatherChartData.swift",
             "WeatherClient.swift",
@@ -30,6 +29,7 @@
             "WeatherSeries.swift",
             "WeatherStore.swift",
             "WeatherTimeline.swift",
+            "WidgetThumbnail.swift",
           ],
         },
       ],
@@ -93,7 +93,7 @@
         "CODE_SIGN_ENTITLEMENTS": "Weather.entitlements",
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "2",
-        "DEVELOPMENT_TEAM": "QZD4KHWQ83",
+        "DEVELOPMENT_TEAM": "94F84RYPSX",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
@@ -101,6 +101,7 @@
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+        "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",
           "@executable_path/Frameworks",
@@ -194,7 +195,7 @@
         "CODE_SIGN_ENTITLEMENTS": "Weather.entitlements",
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "2",
-        "DEVELOPMENT_TEAM": "QZD4KHWQ83",
+        "DEVELOPMENT_TEAM": "94F84RYPSX",
         "ENABLE_APP_SANDBOX": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "WeatherWidget/Info.plist",
