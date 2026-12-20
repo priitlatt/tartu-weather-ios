@@ -31,13 +31,15 @@ The app migrates its existing `now.json` cache to the App Group’s `Library/Cac
 3. Press **⌘R** to run the app. For a physical device, sign in to Xcode with an Apple account, enable automatic signing, and select a development team that can provision the app, widget extension, and test targets under *Signing & Capabilities*. Enable the same App Group (`group.ee.priitlatt.TartuWeather`) for the app and `WeatherWidgetExtension`. Both provisioning profiles must include the group.
 4. Press **⌘U** to run the tests. Unit tests in `TartuWeatherTests/` cover decoding, networking, and caching. UI tests in `TartuWeatherUITests/` use a simulated weather source in Debug builds to check both languages, stale readings, and recovery from network errors.
 
-## 0.2.0 verification and limitations
+## 0.3.0 verification and limitations
 
-All 57 tests passed on the iPhone 17e simulator (iOS 27.3, 390 × 844 points). It displayed live weather and webcam data in Estonian with light appearance and in English with dark appearance and Accessibility XL text. The accessibility hierarchy exposed the settings button, chart summaries, and capture time.
+Build 3 compiled for iPhone and the simulator. All 73 unit and UI tests passed on the iPhone 17e simulator (390 × 844 points). The weather, camera, and time-lapse fixtures match the Android fixtures byte for byte. Both platforms expect the same readings. The live weather, camera, and time-lapse metadata endpoints responded successfully.
 
-At large text sizes, chart time labels can crowd together. A dew point just below zero can round to −0.0 °C.
+The simulator displayed live readings and webcam images and played the station’s WebM video. Checks covered Estonian in light mode and English in dark mode, including Accessibility XL text. The accessibility hierarchy exposed chart summaries and camera controls. A physical iPhone running iOS 27.0 could add the widget after the extension’s deployment target was lowered to 27.0.
 
-**Pending checks.** Test airplane mode after loading a valid observation and image. With VoiceOver enabled, check spoken chart summaries and adjust the selected time. Physical iPhone and iPad testing remains outstanding. This version has no app extensions or scheduled background tasks.
+At large text sizes, chart time labels can crowd together. On a small screen with Accessibility XL text, some Estonian labels wrap mid-word. A dew point just below zero can round to −0.0 °C.
+
+**Pending checks.** Test airplane mode after loading a valid observation and webcam image. With VoiceOver enabled, check spoken chart summaries and adjust the selected time. On a physical iPhone, verify time-lapse playback, shared widget data, and widget updates while the app is closed. Physical iPad testing is also pending.
 
 ## Roadmap
 

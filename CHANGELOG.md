@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.0 — 2026-12-20
+
 ### Added
 
 - A new app icon featuring Tartu’s Kaarsild bridge, with dark and tinted variants.
