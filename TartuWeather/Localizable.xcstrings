@@ -1,134 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Loading time-lapse…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Loading time-lapse…"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kiirvideo laadimine…"
-          }
-        }
-      }
-    },
-    "Open weather station webcam" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open weather station webcam"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ava ilmajaama veebikaamera"
-          }
-        }
-      }
-    },
-    "The video is missing or can’t be played here. Try the webcam on the weather station website." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The video is missing or can’t be played here. Try the webcam on the weather station website."
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Video puudub või seda ei saa siin esitada. Proovi ilmajaama veebilehel olevat kaamerat."
-          }
-        }
-      }
-    },
-    "Time-lapse unavailable" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Time-lapse unavailable"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kiirvideo pole saadaval"
-          }
-        }
-      }
-    },
-    "24-hour time-lapse" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "24-hour time-lapse"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "24 tunni kiirvideo"
-          }
-        }
-      }
-    },
-    "Share webcam image" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Share webcam image"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jaga kaamerapilti"
-          }
-        }
-      }
-    },
-    "Reset zoom" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reset zoom"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Taasta algsuurus"
-          }
-        }
-      }
-    },
-    "Open webcam image" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open webcam image"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ava kaamerapilt"
-          }
-        }
-      }
-    },
     "24 h minimum %@, average %@, maximum %@" : {
       "localizations" : {
         "en" : {
@@ -161,6 +33,32 @@
         }
       }
     },
+    "24-hour time-lapse" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24-hour time-lapse"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 tunni kiirvideo"
+          }
+        }
+      }
+    },
+    "Alerts may be delayed because iOS decides when to refresh in the background." : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hoiatused võivad hilineda, sest iOS otsustab, millal andmeid taustal värskendada."
+          }
+        }
+      }
+    },
     "Appearance" : {
       "localizations" : {
         "et" : {
@@ -171,12 +69,42 @@
         }
       }
     },
+    "At least %@ mm in the last hour" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Viimase tunni jooksul vähemalt %@ mm"
+          }
+        }
+      }
+    },
+    "At least %lld m/s" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vähemalt %lld m/s"
+          }
+        }
+      }
+    },
     "Average" : {
       "localizations" : {
         "et" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keskmine"
+          }
+        }
+      }
+    },
+    "Below %lld °C" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Alla %lld °C"
           }
         }
       }
@@ -197,6 +125,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sulge"
+          }
+        }
+      }
+    },
+    "Cold alert" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Külmahoiatus"
           }
         }
       }
@@ -237,6 +175,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kastepunkt"
+          }
+        }
+      }
+    },
+    "Enable notifications for Tartu Weather in iOS Settings." : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Luba iOS-i seadetes rakenduse Tartu Ilm teavitused."
           }
         }
       }
@@ -341,6 +289,22 @@
         }
       }
     },
+    "Loading time-lapse…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading time-lapse…"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiirvideo laadimine…"
+          }
+        }
+      }
+    },
     "Loading weather…" : {
       "localizations" : {
         "et" : {
@@ -401,6 +365,38 @@
         }
       }
     },
+    "Open weather station webcam" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open weather station webcam"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ava ilmajaama veebikaamera"
+          }
+        }
+      }
+    },
+    "Open webcam image" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open webcam image"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ava kaamerapilt"
+          }
+        }
+      }
+    },
     "Pressure" : {
       "localizations" : {
         "et" : {
@@ -421,12 +417,38 @@
         }
       }
     },
+    "Rain alert" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vihmahoiatus"
+          }
+        }
+      }
+    },
     "Refresh failed. Showing the last available readings." : {
       "localizations" : {
         "et" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Värskendamine ebaõnnestus. Kuvatakse viimased saadaolevad näidud."
+          }
+        }
+      }
+    },
+    "Reset zoom" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset zoom"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taasta algsuurus"
           }
         }
       }
@@ -447,6 +469,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seaded"
+          }
+        }
+      }
+    },
+    "Share webcam image" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share webcam image"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaga kaamerapilti"
           }
         }
       }
@@ -521,6 +559,22 @@
         }
       }
     },
+    "The video is missing or can’t be played here. Try the webcam on the weather station website." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The video is missing or can’t be played here. Try the webcam on the weather station website."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video puudub või seda ei saa siin esitada. Proovi ilmajaama veebilehel olevat kaamerat."
+          }
+        }
+      }
+    },
     "These readings are out of date." : {
       "localizations" : {
         "et" : {
@@ -547,6 +601,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aeg"
+          }
+        }
+      }
+    },
+    "Time-lapse unavailable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time-lapse unavailable"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiirvideo pole saadaval"
           }
         }
       }
@@ -591,6 +661,16 @@
         }
       }
     },
+    "Weather alerts" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ilmahoiatused"
+          }
+        }
+      }
+    },
     "Weather station webcam" : {
       "localizations" : {
         "et" : {
@@ -617,6 +697,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Tuule suund"
+          }
+        }
+      }
+    },
+    "Wind gust alert" : {
+      "localizations" : {
+        "et" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tuuleiilide hoiatus"
           }
         }
       }

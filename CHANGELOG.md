@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Optional local alerts for cold, wind gusts, and rain, with adjustable temperature and gust thresholds and background checks when iOS permits.
+
 ## 0.3.0 — 2026-12-20
 
 ### Added

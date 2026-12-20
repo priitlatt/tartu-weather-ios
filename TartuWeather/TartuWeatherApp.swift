@@ -1,13 +1,21 @@
 import SwiftUI
+import BackgroundTasks
 
 @main
 struct TartuWeatherApp: App {
+    init() {
+        WeatherAlerts.shared.start()
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
                 #if DEBUG
                 .defaultAppStorage(settingsStore)
                 #endif
+        }
+        .backgroundTask(.appRefresh(WeatherAlerts.taskID)) {
+            await WeatherAlerts.shared.backgroundRefresh(source: WeatherStore())
         }
     }
 

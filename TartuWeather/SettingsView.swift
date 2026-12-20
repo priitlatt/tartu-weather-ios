@@ -64,6 +64,7 @@ struct SettingsView: View {
                         .accessibilityIdentifier("language.\(option.rawValue)")
                     }
                 }
+                AlertSettingsSection()
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
@@ -92,5 +93,38 @@ struct SettingsView: View {
             .contentShape(Rectangle())
         }
         .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+private struct AlertSettingsSection: View {
+    @Bindable private var alerts = WeatherAlerts.shared
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        Section {
+            Toggle("Cold alert", isOn: $alerts.settings.cold)
+            if alerts.settings.cold {
+                Stepper(value: $alerts.settings.coldThreshold, in: -30...5) {
+                    Text("Below \(alerts.settings.coldThreshold) °C")
+                }
+            }
+            Toggle("Wind gust alert", isOn: $alerts.settings.wind)
+            if alerts.settings.wind {
+                Stepper(value: $alerts.settings.windThreshold, in: 8...30) {
+                    Text("At least \(alerts.settings.windThreshold) m/s")
+                }
+            }
+            Toggle("Rain alert", isOn: $alerts.settings.rain)
+            if alerts.settings.rain {
+                Text("At least \(0.1.formatted(.number.locale(locale))) mm in the last hour")
+            }
+            if alerts.blocked {
+                Text("Enable notifications for Tartu Weather in iOS Settings.")
+            }
+        } header: {
+            Text("Weather alerts")
+        } footer: {
+            Text("Alerts may be delayed because iOS decides when to refresh in the background.")
+        }
     }
 }

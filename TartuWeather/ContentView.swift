@@ -100,6 +100,11 @@ struct ContentView: View {
                 await refresh()
             }
         }
+        .task(id: scenePhase) {
+            if scenePhase == .active {
+                await WeatherAlerts.shared.checkPermission()
+            }
+        }
     }
 
     private func refresh() async {
@@ -113,8 +118,10 @@ struct ContentView: View {
         }
         do {
             try Task.checkCancellation()
-            weather = try await source.refresh()
+            let observation = try await source.refresh()
+            weather = observation
             WidgetCenter.shared.reloadTimelines(ofKind: WeatherTimeline.kind)
+            await WeatherAlerts.shared.evaluate(observation, at: .now)
         } catch is CancellationError {
             return
         } catch {

@@ -1,6 +1,6 @@
 import Foundation
 
-nonisolated struct AlertSettings: Equatable, Sendable {
+nonisolated struct AlertSettings: Codable, Equatable, Sendable {
     var cold = false
     var coldThreshold = 0
     var wind = false
