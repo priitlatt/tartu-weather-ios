@@ -4,11 +4,17 @@
 
 ### Added
 
+- A new app icon featuring Tartu’s Kaarsild bridge, with dark and tinted variants.
+
 - Small, medium, and large Home Screen widgets with shared weather readings and a stale data indicator. Medium and large widgets include a 24-hour temperature chart, and the large widget also shows a timestamped webcam image.
 
 - On-demand 24-hour webcam time-lapse with a link to the weather station when playback is unavailable.
 
 - Full-screen webcam viewing with zoom, pan, reset, and sharing of the original opened frame.
+
+### Changed
+
+- The Home Screen now shows “Tartu Ilm” in Estonian and “Tartu Weather” in English.
 
 ## 0.2.0 — 2026-12-18
 
