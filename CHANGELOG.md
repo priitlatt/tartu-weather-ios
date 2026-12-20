@@ -14,6 +14,8 @@
 
 ### Fixed
 
+- The Home Screen widget now supports iOS 27.0 and later, matching the app.
+
 - The 24-hour time-lapse now uses WebKit to play the station’s VP9 WebM video on iOS.
 
 ### Changed
